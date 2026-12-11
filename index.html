@@ -10,9 +10,10 @@
     <link rel="preconnect" href="https://unpkg.com" crossorigin />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.ico" sizes="32x32" />
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=5" />
+    <!-- Anton: títulos · Inter: texto · Space Mono: etiquetas pequeñas -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&family=Space+Mono&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -35,7 +36,7 @@
       </nav>
     </header>
 
-    <!-- HERO -->
+    <!-- HERO (sin cambios) -->
     <section class="hero">
       <span class="hero-star hero-star-a" aria-hidden="true">✶</span>
       <span class="hero-star hero-star-b" aria-hidden="true">✶</span>
@@ -61,11 +62,12 @@
         height="1080"
       />
     </section>
+
     <!-- SOBRE MÍ -->
     <section class="intro" id="sobre-mi">
       <div class="intro-grid">
         <div class="intro-text">
-          <small>Sobre mí</small>
+          <p class="etiqueta">Sobre mí</p>
 
           <h2>Me formo como Full Stack Web Developer.</h2>
 
@@ -83,12 +85,16 @@
             Mi formación anterior en diseño y marketing me aporta criterio
             visual y atención a la experiencia de usuario.
           </p>
+
+          <a href="projects.html" class="boton">Ver proyectos</a>
         </div>
 
         <div class="intro-photo">
+          <!-- La clase "foto" la pone en blanco y negro con marco crema -->
           <img
             src="images/ainhoa-presentacion.webp"
             alt="Ainhoa González"
+            class="foto"
             width="900"
             height="600"
             loading="lazy"
@@ -101,6 +107,7 @@
 
     <!-- VALOR AÑADIDO -->
     <section class="home-highlights">
+      <p class="etiqueta">Lo que aporto</p>
       <h2 class="section-title">Valor añadido</h2>
 
       <p class="section-intro">
@@ -110,10 +117,8 @@
 
       <div class="highlights-grid">
         <article class="highlight-card">
-          <span>01</span>
-
+          <span class="etiqueta">01</span>
           <h3>Diseño + desarrollo</h3>
-
           <p>
             Del concepto visual al código final, sin perder coherencia entre
             idea y ejecución.
@@ -121,10 +126,8 @@
         </article>
 
         <article class="highlight-card">
-          <span>02</span>
-
+          <span class="etiqueta">02</span>
           <h3>Proceso claro</h3>
-
           <p>
             Organizo el trabajo por fases para que siempre tengas visibilidad de
             cada paso.
@@ -132,10 +135,8 @@
         </article>
 
         <article class="highlight-card">
-          <span>03</span>
-
+          <span class="etiqueta">03</span>
           <h3>Web con intención</h3>
-
           <p>
             Cada decisión responde a un objetivo real: crear soluciones útiles,
             intuitivas y eficientes.
@@ -143,10 +144,8 @@
         </article>
 
         <article class="highlight-card">
-          <span>04</span>
-
+          <span class="etiqueta">04</span>
           <h3>Detalle visual</h3>
-
           <p>
             Cuido la tipografía, el ritmo, la jerarquía y las microinteracciones
             para elevar la experiencia.
@@ -159,13 +158,12 @@
 
     <!-- TECNOLOGÍAS -->
     <section class="home-services">
+      <p class="etiqueta">Stack</p>
       <h2 class="section-title">Tecnologías</h2>
 
       <div class="services-blocks">
-        <!-- FRONTEND -->
         <article class="service-block">
           <h2>Frontend</h2>
-
           <ul>
             <li>HTML</li>
             <li>CSS</li>
@@ -173,29 +171,23 @@
           </ul>
         </article>
 
-        <!-- BACKEND -->
         <article class="service-block">
           <h2>Backend</h2>
-
           <ul>
             <li>Node.js</li>
             <li>Express</li>
           </ul>
         </article>
 
-        <!-- BASES DE DATOS -->
         <article class="service-block">
           <h2>Bases de datos</h2>
-
           <ul>
             <li>MongoDB</li>
           </ul>
         </article>
 
-        <!-- HERRAMIENTAS -->
         <article class="service-block">
           <h2>Herramientas</h2>
-
           <ul>
             <li>Git</li>
             <li>GitHub</li>
@@ -204,10 +196,38 @@
       </div>
     </section>
 
-    <div class="editorial-line"></div>
+    <!-- LETRAS DE FONDO (decorativa) -->
+    <section class="letras" aria-hidden="true">
+      <div class="letras-fondo">
+        <p class="letras-fila">
+          Full Stack Developer ✶ Full Stack Developer ✶ Full Stack Developer ✶
+          Full Stack Developer ✶
+        </p>
+        <!-- La fila del medio empieza más a la izquierda: efecto escalonado -->
+        <p class="letras-fila letras-fila-desplazada">
+          Full Stack Developer ✶ Full Stack Developer ✶ Full Stack Developer ✶
+          Full Stack Developer ✶
+        </p>
+        <p class="letras-fila">
+          Full Stack Developer ✶ Full Stack Developer ✶ Full Stack Developer ✶
+          Full Stack Developer ✶
+        </p>
+      </div>
+
+      <!-- La foto se coloca encima de las letras con position: absolute -->
+      <img
+        src="images/ainhoa.jpg"
+        alt=""
+        class="foto letras-foto"
+        width="1290"
+        height="1664"
+        loading="lazy"
+      />
+    </section>
 
     <!-- PROYECTOS DESTACADOS -->
     <section class="home-projects">
+      <p class="etiqueta">Trabajo seleccionado</p>
       <h2 class="section-title">Proyectos destacados</h2>
 
       <p class="section-intro">
@@ -215,9 +235,10 @@
         interfaces y soluciones digitales funcionales.
       </p>
 
-      <div class="projects-grid">
-        <article class="project">
-          <div class="project-image">
+      <div class="projects-cards">
+        <!-- PROYECTO: ROUTE 66 -->
+        <article class="project-card">
+          <div class="project-card-media">
             <img
               src="images/route-66.webp"
               alt="Route 66, juego de carreras desarrollado con JavaScript"
@@ -227,16 +248,17 @@
             />
           </div>
 
-          <div class="project-info">
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="etiqueta">01</span>
+              <span class="etiqueta">Juego · JavaScript</span>
+            </div>
+
             <h3>Route 66</h3>
 
-            <p class="project-meta">Desarrollo web · Juego</p>
-
-            <p class="project-description">
-              Juego de carreras en el navegador, desarrollado durante el
-              bootcamp de Ironhack. El jugador elige un coche, cambia de carril
-              y adelanta rivales en tres niveles con tiempo limitado, vidas y
-              objetos.
+            <p class="project-card-description">
+              Juego de carreras para navegador con tres niveles, vidas,
+              colisiones y objetos activables.
             </p>
 
             <div class="project-technologies">
@@ -244,7 +266,6 @@
               <span>CSS3</span>
               <span>JavaScript</span>
               <span>DOM</span>
-              <span>ES Modules</span>
             </div>
 
             <div class="project-links">
@@ -252,33 +273,123 @@
                 href="https://ainhoagonnnzalez.github.io/route-66/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="project-button"
+                class="boton"
               >
-                Ver juego
+                Ver juego ↗
               </a>
-
               <a
                 href="https://github.com/ainhoagonnnzalez/route-66"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="project-button"
+                class="boton"
               >
-                Ver código
+                Código ↗
               </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROYECTO: PAC-MAN RUNNER -->
+        <article class="project-card">
+          <div class="project-card-media">
+            <img
+              src="images/pac-man.webp"
+              alt="Pac-Man Runner, juego desarrollado con JavaScript"
+              width="1336"
+              height="1148"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="etiqueta">02</span>
+              <span class="etiqueta">Juego · JavaScript</span>
+            </div>
+
+            <h3>Pac-Man Runner</h3>
+
+            <p class="project-card-description">
+              Arcade inspirado en los 80: esquiva fantasmas mientras la
+              dificultad aumenta, con récords guardados.
+            </p>
+
+            <div class="project-technologies">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>ES6</span>
+            </div>
+
+            <div class="project-links">
+              <a
+                href="https://ainhoagonnnzalez.github.io/cube-runner-final/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton"
+              >
+                Jugar ↗
+              </a>
+              <a
+                href="https://github.com/ainhoagonnnzalez/cube-runner-final"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton"
+              >
+                Código ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROYECTO: BS WRAPS -->
+        <article class="project-card">
+          <div class="project-card-media">
+            <img
+              src="images/bswraps.webp"
+              alt="BS Wraps, CRM para un taller de vinilado"
+              width="1280"
+              height="720"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="etiqueta">03</span>
+              <span class="etiqueta">Web app · CRM</span>
+            </div>
+
+            <h3>BS Wraps</h3>
+
+            <p class="project-card-description">
+              Plataforma de gestión de clientes, motos y trabajos para un taller
+              de vinilado.
+            </p>
+
+            <div class="project-technologies">
+              <span>Next.js</span>
+              <span>React</span>
+              <span>Tailwind</span>
+            </div>
+
+            <div class="project-links">
+              <a href="projects.html" class="boton">Ver demo</a>
             </div>
           </div>
         </article>
       </div>
 
-      <a href="projects.html" class="home-projects-link">
-        Explorar mis proyectos →
-      </a>
+      <div class="home-projects-footer">
+        <a href="projects.html" class="boton">Explorar todos los proyectos →</a>
+      </div>
     </section>
 
     <div class="editorial-line"></div>
 
     <!-- CÓMO TRABAJO -->
     <section class="home-process">
+      <p class="etiqueta">Proceso</p>
       <h2 class="section-title">Cómo trabajo</h2>
 
       <p class="section-intro">
@@ -287,48 +398,35 @@
       </p>
 
       <div class="process-grid">
-        <!-- PASO 1 -->
         <div class="process-step">
-          <span>01</span>
-
+          <span class="etiqueta">01</span>
           <h3>Concepto</h3>
-
           <p>Analizo la idea y el contexto del proyecto.</p>
-
-          <small> Investigación · Referencias · Planificación </small>
+          <small>Investigación · Referencias · Planificación</small>
         </div>
 
-        <!-- PASO 2 -->
         <div class="process-step">
-          <span>02</span>
-
+          <span class="etiqueta">02</span>
           <h3>Diseño</h3>
-
           <p>Creo una solución visual clara y coherente.</p>
-
-          <small> Wireframes · UI · Experiencia de usuario </small>
+          <small>Wireframes · UI · Experiencia de usuario</small>
         </div>
 
-        <!-- PASO 3 -->
         <div class="process-step">
-          <span>03</span>
-
+          <span class="etiqueta">03</span>
           <h3>Desarrollo</h3>
-
           <p>
             Transformo el diseño en una experiencia digital funcional y
             adaptable.
           </p>
-
-          <small> Frontend · Backend · Responsive · Optimización </small>
+          <small>Frontend · Backend · Responsive · Optimización</small>
         </div>
       </div>
     </section>
 
-    <div class="editorial-line"></div>
-
     <!-- CONTACTO FINAL -->
     <section class="home-cta">
+      <p class="etiqueta">Contacto</p>
       <h2>¿Empezamos un proyecto juntos?</h2>
 
       <p class="home-cta-note">
@@ -336,13 +434,12 @@
         funcional, intuitiva y con personalidad.
       </p>
 
-      <a href="contact.html" class="contact-cta"> Contacto </a>
+      <a href="contact.html" class="boton">Escríbeme</a>
     </section>
 
     <!-- FOOTER -->
     <footer class="site-footer">
       <div class="footer-container">
-        <!-- INFORMACIÓN -->
         <div class="footer-brand">
           <h3>Ainhoa González</h3>
 
@@ -355,45 +452,33 @@
 
           <div class="footer-social">
             <a href="#" aria-label="Instagram"> Instagram </a>
-
             <a href="#" aria-label="LinkedIn"> LinkedIn </a>
-
             <a href="#" aria-label="GitHub"> GitHub </a>
           </div>
         </div>
 
-        <!-- ENLACES -->
         <div class="footer-links">
           <h4>Portfolio</h4>
-
           <a href="projects.html"> Proyectos </a>
-
           <a href="services.html"> Servicios </a>
         </div>
 
-        <!-- CONTACTO -->
         <div class="footer-links">
           <h4>Contacto</h4>
-
           <a href="contact.html"> Escríbeme </a>
-
           <a href="mailto:contacto@ainhoagonnnzalez.com"> Email </a>
         </div>
       </div>
 
-      <!-- FOOTER INFERIOR -->
       <div class="footer-bottom">
         <span> © 2026 Ainhoa González </span>
-
         <span> Diseñado y desarrollado por mí ✨ </span>
       </div>
     </footer>
 
     <!-- ANIMACIONES -->
     <script defer src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
-
     <script defer src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-
-    <script defer src="main.js?v=1"></script>
+    <script defer src="main.js?v=2"></script>
   </body>
 </html>

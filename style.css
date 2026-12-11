@@ -75,14 +75,21 @@ body > * {
   content: none;
 }
 
-.home-projects::before,
-.home-process::before {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 1px;
-  background: rgba(233,226,214,0.3);
-  margin-bottom: 1.6rem;
+/* =====================================================
+   VARIABLES
+   Colores y fuentes en un solo sitio (estilo Luz de Agosto)
+===================================================== */
+:root {
+  --negro: #0b0b0b;
+  --crema: #e9e2d6;
+  --gris: #a9a394;                          /* etiquetas y textos secundarios */
+  --texto-suave: #cfc8bc;                   /* párrafos */
+  --borde: rgba(233, 226, 214, 0.18);       /* líneas finas */
+  --borde-fuerte: rgba(233, 226, 214, 0.45);
+
+  --fuente-titulos: Anton, Impact, "Arial Black", sans-serif;
+  --fuente-etiquetas: "Space Mono", monospace;
+  --fuente-texto: Inter, Arial, Helvetica, sans-serif;
 }
 
 /* =====================================================
@@ -94,12 +101,13 @@ h3,
 .title,
 .section-title,
 .contact-headline {
-  font-family: Anton, Impact, "Arial Black", sans-serif;
+  font-family: var(--fuente-titulos);
   font-weight: normal;
   letter-spacing: 0.02em;
 }
+
 .title span {
-  font-family: Anton, Impact, "Arial Black", sans-serif;
+  font-family: var(--fuente-titulos);
 }
 
 p,
@@ -107,7 +115,19 @@ li,
 span,
 a,
 small,
-button {
+button,
+input,
+select,
+textarea {
+  font-family: var(--fuente-texto);
+}
+
+/* La cabecera y la portada se quedan con su tipografía de siempre */
+.site-header,
+.site-header *,
+.hero-sub,
+.hero-sub *,
+.hero-star {
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -117,7 +137,7 @@ button {
 }
 
 a {
-  color: #e9e2d6;
+  color: var(--crema);
   text-decoration: none;
   transition: opacity 0.25s ease;
 }
@@ -125,6 +145,59 @@ a {
 a:hover {
   opacity: 0.8;
 }
+
+/* =====================================================
+   CLASES REUTILIZABLES
+===================================================== */
+
+/* Etiqueta pequeña tipo máquina de escribir, encima de los títulos */
+.etiqueta {
+  display: block;
+  margin-bottom: 1rem;
+  font-family: var(--fuente-etiquetas);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+/* Botón de borde fino y redondeado */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.8rem;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 999px;
+  background: none;
+  color: var(--crema);
+  font-family: var(--fuente-etiquetas);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.boton:hover {
+  background-color: var(--crema);
+  border-color: var(--crema);
+  color: var(--negro);
+  opacity: 1; /* anulamos el opacity del a:hover general */
+}
+
+/* Foto en blanco y negro con marco crema; al pasar el ratón recupera el color */
+.foto {
+  filter: grayscale(100%);
+  border: 6px solid var(--crema);
+  transition: filter 0.5s ease;
+}
+
+.foto:hover {
+  filter: grayscale(0%);
+}
+
 
 /* =====================================================
    HEADER / NAV
@@ -207,82 +280,46 @@ section {
 }
 
 .section-title {
-  font-size: 2.5rem;
-  margin-bottom: 3rem;
   display: inline-block;
   position: relative;
   padding-right: 1.9rem;
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.5rem, 5vw, 3.6rem);
+  line-height: 1;
+  text-transform: uppercase;
 }
 
-.section-intro {
-  max-width: 640px;
-  font-size: 0.98rem;
-  line-height: 1.75;
-  color: #cfc8bc;
-  margin-top: -1.1rem;
-  margin-bottom: 2.2rem;
-}
-
+/* La estrella de la portada, al lado de cada título */
 .section-title::after {
   content: "✶";
   position: absolute;
   right: 0;
   top: 0.05em;
-  font-size: 0.48em;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.42em;
   opacity: 0.75;
-  color: rgba(233,226,214,0.88);
+  color: rgba(233, 226, 214, 0.88);
 }
 
-.section-title::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -0.7rem;
-  width: 130px;
-  height: 1px;
-  background: rgba(233,226,214,0.32);
-}
-
-.intro,
-.home-services,
-.home-projects,
-.home-process,
-.home-cta,
-.projects,
-.services,
-.contact {
-  border: none;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-}
-
-.home-projects .project-image,
-.project-media,
-.intro-photo img,
-.contact-photo img {
-  position: relative;
-  border: none;
-  box-shadow: 0 12px 24px rgba(0,0,0,0.28);
-}
-
-.home-projects .project-image::before,
-.home-projects .project-image::after,
-.project-media::before,
-.project-media::after {
-  content: none;
+.section-intro {
+  max-width: 560px;
+  margin-bottom: 3rem;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--texto-suave);
 }
 
 /* =====================================================
    EDITORIAL LINES
 ===================================================== */
 .editorial-line {
-  width: 100%;
+  max-width: 1200px;
   height: 1px;
-  background: rgba(233,226,214,0.25);
-  margin: 6rem 0;
+  margin: 0 auto;
+  background: var(--borde);
   transform-origin: left center;
 }
+
 
 /* =====================================================
    HERO
@@ -399,8 +436,70 @@ section {
 
 }
 
+/* Evitar que la foto del hero se descoloque */
+.hero .photo {
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+}
+
+/* Separación de las secciones al navegar desde el menú */
+#sobre-mi {
+  scroll-margin-top: 110px;
+}
+
 /* =====================================================
-   HOME – HIGHLIGHTS
+   HOME – SOBRE MÍ
+===================================================== */
+.intro {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.intro-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* para que el botón no se estire */
+}
+
+.intro h2 {
+  margin-bottom: 2rem;
+  font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* :not(.etiqueta) = todos los párrafos menos la etiqueta */
+.intro-text p:not(.etiqueta) {
+  max-width: 480px;
+  margin-bottom: 1.1rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--texto-suave);
+}
+
+.intro-text .boton {
+  margin-top: 1rem;
+}
+
+.intro-photo img {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto; /* sin esto, el atributo height="600" del HTML deformaría la foto */
+  aspect-ratio: 3 / 2;
+  object-fit: cover; /* rellena el hueco recortando, sin deformar */
+  margin-left: auto;
+}
+
+/* =====================================================
+   HOME – VALOR AÑADIDO
 ===================================================== */
 .home-highlights {
   max-width: 1200px;
@@ -410,219 +509,267 @@ section {
 .highlights-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.1rem;
+  gap: 1.5rem;
 }
 
+/* Tarjetas de borde fino, como las de Servicios de Luz de Agosto */
 .highlight-card {
-  padding: 1.5rem 1.35rem;
-  background: linear-gradient(160deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012));
-  border: 1px solid rgba(233,226,214,0.11);
-  border-radius: 14px;
-  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
-}
-
-.highlight-card span {
-  display: block;
-  margin-bottom: 0.65rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  opacity: 0.55;
-}
-
-.highlight-card h3 {
-  font-size: 1.2rem;
-  margin-bottom: 0.55rem;
-}
-
-.highlight-card p {
-  font-size: 0.94rem;
-  line-height: 1.6;
-  color: #d6d0c6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 2.2rem;
+  border: 1px solid var(--borde);
+  transition: border-color 0.3s ease;
 }
 
 .highlight-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(233,226,214,0.24);
-  background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.018));
+  border-color: var(--crema);
 }
 
-/* =====================================================
-   INTRO
-===================================================== */
-.intro {
-  max-width: 1200px;
-  margin: 0 auto;
+.highlight-card .etiqueta {
+  margin-bottom: 0.4rem;
 }
 
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 4rem;
-  align-items: center;
-}
-
-.intro-text small {
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
+.highlight-card h3 {
+  font-size: 1.6rem;
+  line-height: 1.05;
   text-transform: uppercase;
-  color: #aaa;
-  margin-bottom: 1rem;
-  display: block;
 }
 
-.intro h2 {
-  font-size: 2.4rem;
-  margin-bottom: 2rem;
-}
-
-.intro p {
-  font-size: 1.05rem;
+.highlight-card p {
+  font-size: 0.95rem;
   line-height: 1.7;
-  color: #d6d0c6;
-  margin-bottom: 1.2rem;
-}
-
-.intro-photo img {
-  max-width: 280px;
-  height: auto;
-  border-radius: 12px;
-  display: block;
+  color: var(--texto-suave);
 }
 
 /* =====================================================
-   HOME – SERVICES
+   TECNOLOGÍAS (home y services.html)
 ===================================================== */
-.home-services {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding-top: 6rem;
-}
-
-.home-services .section-title {
-  font-size: clamp(3rem, 6vw, 4.5rem);
-  margin-bottom: 2rem;
-}
-
-.home-services-text {
-  font-size: 1.3rem;
-  line-height: 1.6;
-  max-width: 700px;
-  margin-bottom: 2.5rem;
-}
-
-.home-services-list {
-  font-size: 0.85rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #bdb6aa;
-}
-
-/* =====================================================
-   HOME – PROJECTS
-===================================================== */
-.home-projects {
+.home-services,
+.services {
   max-width: 1200px;
   margin: 0 auto;
-  text-align: center; /* clave para el inline-block */
 }
 
-.home-projects .projects-grid {
+.services-blocks {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 3rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 1.5rem;
 }
 
-.home-projects .project {
-  padding-bottom: 3rem;
-  border-bottom: 1px solid rgba(233,226,214,0.15);
-  transition: transform 0.35s ease, border-color 0.35s ease;
+.service-block {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--borde-fuerte);
 }
 
-.home-projects .project:last-child {
-  border-bottom: none;
+.service-block h2 {
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+  text-transform: uppercase;
 }
 
-.home-projects .project-image {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  background: transparent;
-  border-radius: 12px;
-  overflow: hidden;
+.service-block ul {
+  list-style: none;
+}
+
+/* Cada tecnología en una línea, separadas por un borde fino */
+.service-block li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--borde);
+  font-family: var(--fuente-etiquetas);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+/* =====================================================
+   HOME – LETRAS DE FONDO
+===================================================== */
+
+/* position: relative = la foto (absolute) se coloca respecto a esta sección */
+.letras {
   position: relative;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-  border: 1px solid rgba(233,226,214,0.16);
+  padding: 2rem 0 9rem; /* el hueco de abajo es donde "cuelga" la foto */
+  overflow: hidden;
 }
 
-.home-projects .project-image img {
+.letras-fondo {
+  padding: 1.2rem 0;
+  background-color: var(--crema);
+  color: var(--negro);
+  overflow: hidden; /* corta el texto que se sale por los lados */
+}
+
+.letras-fila {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(4.5rem, 11vw, 9.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  white-space: nowrap; /* el texto sigue recto, sin bajar de línea */
+}
+
+/* La fila del medio empieza más a la izquierda */
+.letras-fila-desplazada {
+  margin-left: -12vw;
+}
+
+.letras-foto {
+  position: absolute;
+  top: 12rem;
+  left: 50%;
+  transform: translateX(-50%); /* left 50% + esto = centrada de verdad */
+  width: clamp(180px, 22vw, 300px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* =====================================================
+   TARJETAS DE PROYECTO (home y projects.html)
+===================================================== */
+.home-projects,
+.projects {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 3 columnas iguales */
+.projects-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--borde);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.project-card:hover {
+  border-color: var(--crema);
+  transform: translateY(-4px);
+}
+
+.project-card-media {
+  aspect-ratio: 4 / 3; /* todas las imágenes con la misma forma */
+  overflow: hidden;
+  background: #111;
+  border-bottom: 1px solid var(--borde);
+}
+
+/* Imágenes en blanco y negro que recuperan el color al pasar el ratón */
+.project-card-media img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  filter: grayscale(100%);
+  transition: filter 0.5s ease, transform 0.5s ease;
 }
 
-.home-projects .project-image::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.28));
-  pointer-events: none;
-  z-index: 1;
-}
-
-.home-projects .project-image::after {
-  content: "✶";
-  position: absolute;
-  top: 0.65rem;
-  right: 0.65rem;
-  font-size: 0.85rem;
-  color: rgba(233,226,214,0.88);
-  z-index: 2;
-  text-shadow: 0 1px 8px rgba(0,0,0,0.35);
-}
-
-.project-meta {
-  display: block;
-  margin-top: 0.45rem;
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #a9a394;
-}
-
-.home-projects .project:hover {
-  transform: translateY(-6px);
-  border-color: rgba(233,226,214,0.35);
-}
-
-.home-projects .project:hover .project-image {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 35px rgba(0,0,0,0.35);
-}
-
-.home-projects .project:hover .project-image img {
+.project-card:hover .project-card-media img {
+  filter: grayscale(0%);
   transform: scale(1.03);
 }
 
-.home-projects-link {
-  display: inline-block;          /* solo ocupa el texto */
-  margin: 4rem auto 0;            /* lo centra */
-  padding: 0.9rem 2.5rem;
-  border: 1px solid rgba(233,226,214,0.4);
-  font-size: 0.8rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+/* En la página de proyectos, la imagen se abre en grande al hacer clic */
+.projects .project-card-media img {
+  cursor: zoom-in;
 }
 
-.home-projects-link:hover {
-  background: rgba(233,226,214,0.08);
-  border-color: rgba(233,226,214,0.7);
-  transform: translateY(-2px);
+.project-card-body {
+  flex: 1; /* ocupa el resto de la tarjeta */
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.6rem;
+}
+
+.project-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.project-card-top .etiqueta {
+  margin-bottom: 0;
+}
+
+.project-card h3 {
+  font-size: 1.8rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.project-card-description {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.project-technologies span {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  font-family: var(--fuente-etiquetas);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+/* margin-top: auto empuja los botones al fondo de la tarjeta,
+   así quedan alineados aunque los textos tengan distinta longitud */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+
+.project-links .boton {
+  padding: 0.55rem 1.2rem;
+  font-size: 0.62rem;
+}
+
+.project-private {
+  font-family: var(--fuente-etiquetas);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.home-projects-footer {
+  margin-top: 3.5rem;
+  text-align: center;
+}
+
+/* Cabecera de projects.html */
+.projects-header {
+  margin-bottom: 3.5rem;
+}
+
+.projects-intro {
+  max-width: 560px;
+  line-height: 1.75;
+  color: var(--texto-suave);
 }
 
 /* =====================================================
-   HOME – PROCESS
+   HOME – CÓMO TRABAJO
 ===================================================== */
 .home-process {
   max-width: 1200px;
@@ -632,263 +779,66 @@ section {
 .process-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 4rem;
-}
-.process-step {
-  position: relative;
-  padding-top: 2.5rem;
+  gap: 3rem;
 }
 
-.process-step::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 40px;
-  height: 2px;
-  background: rgba(233,226,214,0.4);
+.process-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--borde-fuerte);
 }
-.process-step span {
-  display: block;
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  opacity: 0.6;
-  margin-bottom: 0.8rem;
+
+.process-step .etiqueta {
+  margin-bottom: 0.2rem;
 }
 
 .process-step h3 {
-  font-size: 1.6rem;
-  margin-bottom: 0.6rem;
+  font-size: 1.7rem;
+  text-transform: uppercase;
 }
 
 .process-step p {
   font-size: 0.95rem;
-  line-height: 1.6;
-  color: #d6d0c6;
-  max-width: 280px;
+  line-height: 1.7;
+  color: var(--texto-suave);
 }
 
 .process-step small {
-  display: block;
-  margin-top: 0.85rem;
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
+  font-family: var(--fuente-etiquetas);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #a9a394;
+  color: var(--gris);
 }
+
 /* =====================================================
    HOME – CTA
 ===================================================== */
 .home-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10rem 6vw;
   text-align: center;
-  padding: 14rem 6vw;
-  position: relative;
 }
+
 .home-cta h2 {
-  font-size: clamp(3rem, 6vw, 5rem);
-  line-height: 1.1;
-  margin-bottom: 3rem;
+  max-width: 900px;
+  margin-bottom: 1.8rem;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .home-cta-note {
-  max-width: 700px;
-  margin: -1.4rem auto 2.2rem;
-  font-size: 1rem;
+  max-width: 560px;
+  margin-bottom: 2.4rem;
   line-height: 1.7;
-  color: #d6d0c6;
+  color: var(--texto-suave);
 }
 
-.home-cta .contact-cta {
-  display: inline-block;
-  font-size: 0.85rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  padding: 1.1rem 3rem;
-  border: 1px solid rgba(233,226,214,0.4);
-  transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
-}
-
-.home-cta .contact-cta:hover {
-  background: rgba(233,226,214,0.08);
-  border-color: rgba(233,226,214,0.7);
-  transform: translateY(-2px);
-}
-.home-cta::before {
-  content: "";
-  position: absolute;
-  top: 4rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 120px;
-  height: 1px;
-  background: rgba(233,226,214,0.3);
-}
-
-.home-cta::after {
-  content: "";
-  position: absolute;
-  bottom: 4rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 120px;
-  height: 1px;
-  background: rgba(233,226,214,0.15);
-}
-
-/* =====================================================
-   PROJECTS – EDITORIAL (projects.html)
-===================================================== */
-.projects {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.projects-intro {
-  max-width: 520px;
-  margin-bottom: 4rem;
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: #d6d0c6;
-}
-
-.projects-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.project-row {
-  display: grid;
-  grid-template-columns: 420px 1fr;
-  gap: 6rem;
-  align-items: center;
-  padding: 6rem 0;
-  position: relative;
-
-}
-
-.project-row.reverse {
-  grid-template-columns: 1fr 520px;
-}
-
-
-
-.project-text {
-  display: flex;
-  flex-direction: column;
-  justify-content: center; /* centra el bloque respecto a la imagen */
-}
-
-.project-number {
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  opacity: 0.55;
-  margin-bottom: 1.2rem;
-  line-height: 1;
-}
-
-.project-text-content h3 {
-  font-size: 2.4rem;
-  margin: 0;
-}
-
-.project-text-content p {
-  margin-top: 0.8rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #bdb6aa;
-}
-
-.project-media {
-  width: 400px;
-  height: 400px;
-  background: #111;
-  border-radius: 18px;
-  overflow: hidden;
-
-}
-
-/* Pac-Man Runner */
-
-.project-row.reverse .project-media {
-
-  transform: translateX(100px);
-
-}
-
-/* BS Wraps */
-
-.project-row:not(.reverse) .project-media {
-
-  transform: translateX(0);
-
-}
-
-.project-media img {
-
-  width: 100% !important;
-
-  height: 100% !important;
-
-  max-width: none !important;
-
-  max-height: none !important;
-
-  object-fit: cover;
-
-  object-position: center;
-
-  cursor: zoom-in;
-
-}
-
-.project-text h3 {
-  font-size: 2.4rem;
-  line-height: 1.2;
-}
-
-.project-text p {
-  font-size: 0.7rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #bdb6aa;
-}
-
-.project-row::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: rgba(233,226,214,0.12);
-}
-
-.project-row:last-child::after {
-  display: none;
-}
-.project-row {
-  display: grid;
-  grid-template-columns: 520px 1fr;
-  gap: 4rem;
-  align-items: start;
-  padding: 5rem 0;
-  position: relative;
-}
-
-.project-row.reverse {
-  grid-template-columns: 1fr 520px;
-}
-
-.project-row.reverse .project-media {
-  order: 2;
-}
-
-.project-row.reverse .project-text {
-  order: 1;
-}
 
 /* =====================================================
    LIGHTBOX
@@ -910,159 +860,165 @@ section {
 }
 
 /* =====================================================
-   SERVICES
-===================================================== */
-.services {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.services-blocks {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6rem;
-  margin-top: 4rem;
-}
-
-.service-block {
-  padding-top: 1rem;
-  padding-left: 0.2rem;
-}
-
-.service-block h2 {
-  font-size: 1.8rem;
-  margin-bottom: 1.2rem;
-}
-
-.service-block p {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: #d6d0c6;
-  margin-bottom: 2rem;  /* antes 1.4rem */
-  max-width: 280px;
-}
-
-.service-block ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.service-block li {
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  color: #bdb6aa;
-  margin-bottom: 0.7rem;
-  padding-left: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.service-block li::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(233,226,214,0.5);
-  display: inline-block;
-  opacity: 0.9;
-}
-
-.services-block::after {
-  content: attr(data-number);
-  position: absolute;
-  top: -1rem;
-  right: 0;
-  font-size: 3rem;
-  font-weight: 700;
-  opacity: 0.05;
-}
-/* =====================================================
    CONTACT
 ===================================================== */
 .contact-layout {
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 8rem;
-  align-items: center;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 5rem;
+  align-items: start;
 }
+
 .contact-headline {
-  font-size: clamp(3.5rem, 6vw, 5.5rem);
-  line-height: 1.05;
-  margin-bottom: 3rem;
-}
-.contact-intro {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: #d6d0c6;
-  max-width: 420px;
-  margin-bottom: 3.5rem;
-}
-
-.contact-cta {
-  display: inline-block;
-  color: #e9e2d6; 
-  padding: 1rem 3rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.3em;
+  margin-bottom: 2rem;
+  font-size: clamp(2.8rem, 5vw, 4.4rem);
+  line-height: 1;
   text-transform: uppercase;
-  border: 1px solid rgba(233,226,214,0.4);
-  background: transparent;
-  cursor: pointer;
 }
 
-.contact-cta:hover {
-  background: rgba(233,226,214,0.05);
+.contact-intro {
+  max-width: 420px;
+  margin-bottom: 2.5rem;
+  line-height: 1.75;
+  color: var(--texto-suave);
 }
+
 .contact-photo img {
-  width: 100%;
-  max-width: 360px;
-  height: auto;
-  border-radius: 16px;
   display: block;
-  margin-bottom: 4rem;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-bottom: 2.5rem;
 }
 
 .contact-block {
-  margin-bottom: 2.5rem;
-  position: relative;
-  padding-left: 1.8rem;
+  margin-bottom: 1.6rem;
 }
 
-.contact-block::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.3rem;
-  width: 1px;
-  height: 100%;
-  background: rgba(233,226,214,0.15);
+.contact-block .etiqueta {
+  margin-bottom: 0.3rem;
 }
-.contact-label {
-  display: block;
-  font-size: 0.7rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  opacity: 0.5;
-  margin-bottom: 0.4rem;
+
+/* ===== FORMULARIO ===== */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
-.contact-block a,
-.contact-block span {
+
+/* Dos campos en la misma fila */
+.fila {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.campo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.campo .etiqueta {
+  margin-bottom: 0;
+}
+
+/* Inputs minimalistas: sin caja, solo una línea abajo */
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 10px 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--borde-fuerte);
+  border-radius: 0;
+  color: var(--crema);
   font-size: 0.95rem;
-  color: #e9e2d6;
+  line-height: 1.5;
+  outline: none;
 }
-.contact::before {
-  content: "";
-  position: absolute;
-  top: 6rem;
-  left: 6vw;
-  width: 120px;
-  height: 1px;
-  background: rgba(233,226,214,0.2);
+
+.campo input,
+.campo select {
+  height: 46px;
 }
+
+/* Quitamos el estilo del navegador al select y dibujamos nuestra flecha */
+.campo select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: 24px;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e9e2d6' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  background-size: 12px;
+}
+
+.campo select option {
+  background-color: var(--negro);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-bottom-color: var(--crema);
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.formulario-boton {
+  align-self: flex-start;
+  padding: 0.85rem 2.6rem;
+}
+
+.formulario-boton:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* Mensaje de error (vacío hasta que algo falle) */
+.form-status {
+  min-height: 1.2em;
+  font-size: 0.85rem;
+  color: #e8a598;
+}
+
+/* Mensaje de gracias */
+.contact-gracias {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 3rem;
+  border: 1px solid var(--borde);
+}
+
+/* Sin esto, el display: flex ganaría al atributo hidden */
+.formulario[hidden],
+.contact-gracias[hidden] {
+  display: none;
+}
+
+.contact-gracias h2 {
+  font-size: 2.4rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.contact-gracias p {
+  line-height: 1.7;
+  color: var(--texto-suave);
+}
+
 
 /* =====================================================
    FOOTER
@@ -1178,6 +1134,14 @@ section {
   text-transform: uppercase;
   color: #bdb6aa;
 }
+/* Etiquetas del footer con la misma letra que el resto de etiquetas */
+.footer-links h4,
+.footer-location,
+.footer-social a,
+.footer-bottom span {
+  font-family: var(--fuente-etiquetas);
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -1188,7 +1152,7 @@ section {
 }
 
 /* =====================================================
-   MOBILE
+   MOBILE / TABLET
 ===================================================== */
 @media (max-width: 900px) {
   body::before,
@@ -1196,32 +1160,11 @@ section {
     display: none;
   }
 
-  .intro,
-  .home-services,
-  .home-projects,
-  .home-process,
-  .home-cta,
-  .projects,
-  .services,
-  .contact {
-    border-radius: 0;
-    background: none;
+  section {
+    padding: 5.5rem 6vw;
   }
 
-  .section-title {
-    padding-right: 1.5rem;
-  }
-
-  .section-title::before {
-    width: 90px;
-  }
-
-  .section-intro {
-    font-size: 0.92rem;
-    margin-top: -0.6rem;
-    margin-bottom: 1.8rem;
-  }
-
+  /* --- Portada y cabecera (igual que antes) --- */
   .hero-sub {
     bottom: 8%;
   }
@@ -1244,12 +1187,6 @@ section {
     opacity: 0.35;
   }
 
-  .home-projects::before,
-  .home-process::before {
-    width: 40px;
-    margin-bottom: 1.1rem;
-  }
-
   .hero-star-a {
     left: 7%;
     top: 20%;
@@ -1258,22 +1195,6 @@ section {
   .hero-star-b {
     right: 6%;
     top: 30%;
-  }
-
-  .highlights-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .process-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .process-step,
-  .process-step p,
-  .process-step small {
-    min-width: 0;
-    max-width: 100%;
   }
 
   .site-header {
@@ -1299,40 +1220,31 @@ section {
     letter-spacing: 0.08em;
   }
 
+  /* --- Secciones --- */
   .intro-grid,
-  .services-blocks,
   .contact-layout {
     grid-template-columns: 1fr;
+    gap: 3rem;
   }
 
   .intro-photo img {
-    max-width: 220px;
+    max-width: 100%;
+    margin-left: 0;
   }
 
-  .projects-list .project-row,
-  .project-row.reverse {
+  .highlights-grid,
+  .process-grid {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
-  .project-media {
-  width: 420px;
-  height: 420px;
-  background: #111;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-  .project-media img {
-    max-width: 78% !important;
-    max-height: 78% !important;
+  .services-blocks,
+  .projects-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .home-projects .project-image {
-    aspect-ratio: 5 / 4;
-  }
-
-  .contact-photo img {
-    max-width: 290px;
+  .home-cta {
+    padding: 7rem 6vw;
   }
 
   .footer-container {
@@ -1345,191 +1257,43 @@ section {
     align-items: flex-start;
   }
 }
-@media (max-width: 900px) {
-  .project-text {
-    text-align: left;
-  }
 
-  .project-number {
-    margin-bottom: 0.8rem;
-  }
-}
-
-/* ========================================
-   PROJECT DETAILS
-======================================== */
-
-/* Descripción del proyecto */
-.project-description {
-  font-size: 0.95rem !important;
-  line-height: 1.8;
-  letter-spacing: normal !important;
-  text-transform: none !important;
-  color: #d6d0c6;
-  margin-top: 1.5rem;
-  max-width: 440px;
-}
-
-/* Tecnologías utilizadas */
-.project-technologies {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-  margin-top: 1.8rem;
-}
-
-.project-technologies span {
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-
-  padding: 0.6rem 1rem;
-
-  border: 1px solid rgba(233, 226, 214, 0.25);
-  border-radius: 30px;
-
-  color: #e9e2d6;
-}
-
-/* Enlaces del proyecto */
-.project-links {
-  display: flex;
-  gap: 1rem;
-  margin-top: 2rem;
-  align-items: center;
-}
-
-.project-links > span {
-  font-size: 0.8rem;
-  color: #bdb6aa;
-  letter-spacing: 0.04em;
-}
-
-/* Botones */
-.project-button {
-
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 0.6rem;
-
-  padding: 0.85rem 1.8rem;
-
-  background: transparent;
-
-  color: #e9e2d6;
-
-  border: 1px solid rgba(233, 226, 214, 0.4);
-
-  border-radius: 50px;
-
-  font-size: 0.75rem;
-
-  letter-spacing: 0.12em;
-
-  text-transform: uppercase;
-
-  cursor: pointer;
-
-  transition: all 0.3s ease;
-
-}
-
-.project-button:hover {
-
-  background: #e9e2d6;
-
-  color: #0b0b0b;
-
-  border-color: #e9e2d6;
-
-  transform: translateY(-3px);
-
-}
-
-
-/* Responsive */
-@media (max-width: 900px) {
-
-  .project-description {
-    max-width: 100%;
-  }
-
-  .project-technologies {
-    gap: 0.5rem;
-  }
-
-  .project-technologies span {
-    font-size: 0.65rem;
-  }
-
-  .project-links {
-    flex-wrap: wrap;
-  }
-
-}
-
-/* =====================================================
-   AJUSTES NUEVO INDEX.HTML
-===================================================== */
-
-/* Tecnologías: 4 columnas en ordenador */
-.home-services .services-blocks {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2rem;
-}
-
-/* Centrar el texto de proyectos destacados */
-.home-projects .section-intro {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Evitar que la foto del hero se descoloque */
-.hero .photo {
-  transform: translate(-50%, -50%);
-  object-fit: contain;
-}
-
-/* Separación de las secciones al navegar desde el menú */
-#sobre-mi {
-  scroll-margin-top: 110px;
-}
-
-/* TABLET */
-@media (max-width: 900px) {
-
-  .home-services .services-blocks {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5rem;
-  }
-
-}
-
-/* MÓVIL */
 @media (max-width: 600px) {
-
-  .home-services .services-blocks {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
   .hero .title {
     font-size: clamp(3.5rem, 15vw, 6rem);
   }
 
-  
-
-  .home-projects-link {
-    max-width: 100%;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
+  .services-blocks,
+  .projects-cards {
+    grid-template-columns: 1fr;
   }
 
+  /* Los campos de la misma fila, uno debajo del otro */
+  .fila {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .highlight-card,
+  .contact-gracias {
+    padding: 1.6rem;
+  }
+
+  .letras {
+    padding-bottom: 6rem;
+  }
+
+  .letras-fila-desplazada {
+    margin-left: -20vw;
+  }
+
+  .letras-foto {
+    top: 7rem;
+    width: 180px;
+  }
 }
+
+
 /* ========================================
    VIDEO MODAL - BS WRAPS
 ======================================== */
@@ -1600,58 +1364,5 @@ section {
   .video-close {
     top: 20px;
     right: 20px;
-  }
-}
-
-/* Route 66 en proyectos destacados: una sola tarjeta, mismo tamaño de columna */
-.home-projects .projects-grid:has(> .project:only-child) {
-  grid-template-columns: minmax(0, 36rem);
-  justify-content: center;
-}
-
-.home-projects .project-info {
-  text-align: left;
-}
-
-.home-projects .project h3 {
-  font-size: 2rem;
-  line-height: 1.05;
-  margin-top: 1.2rem;
-}
-
-@media (max-width: 900px) {
-  .home-projects .projects-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  /* Route 66 cabe en el ancho de la pantalla sin cambiar el resto de proyectos */
-  .project-row.project-route66 {
-    grid-template-columns: minmax(0, 1fr);
-    min-width: 0;
-  }
-
-  .project-row.project-route66 .project-text,
-  .project-row.project-route66 .project-media {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .project-row.project-route66 .project-media {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    transform: none;
-  }
-
-  .project-row.project-route66 .project-media img {
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-  }
-
-  .project-row.project-route66 .project-description {
-    max-width: 100%;
   }
 }

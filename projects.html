@@ -10,9 +10,9 @@
     <link rel="preconnect" href="https://unpkg.com" crossorigin />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.ico" sizes="32x32" />
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=5" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&family=Space+Mono&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -42,6 +42,7 @@
     <!-- PROYECTOS -->
     <section class="projects">
       <header class="projects-header">
+        <p class="etiqueta">Portfolio</p>
         <h1 class="section-title">Proyectos</h1>
 
         <p class="projects-intro">
@@ -51,32 +52,33 @@
         </p>
       </header>
 
-      <div class="projects-list">
+      <!-- Rejilla de tarjetas: misma estructura para todos los proyectos -->
+      <div class="projects-cards">
         <!-- PROYECTO 01: PAC-MAN RUNNER -->
-        <article class="project-row reverse">
-          <div class="project-media">
+        <article class="project-card">
+          <div class="project-card-media">
+            <!-- Al hacer clic en la imagen se abre en grande (lightbox) -->
             <img
               src="images/pac-man.webp"
-              alt="Pac-Man Runner - Juego desarrollado con JavaScript"
+              alt="Pac-Man Runner, juego desarrollado con JavaScript"
               width="1336"
               height="1148"
               onclick="openLightbox(this.src)"
             />
           </div>
 
-          <div class="project-text">
-            <span class="project-number">01</span>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="etiqueta">01</span>
+              <span class="etiqueta">Juego · JavaScript</span>
+            </div>
 
             <h3>Pac-Man Runner</h3>
 
-            <p>JAVASCRIPT · INTERACTIVE GAME</p>
-
-            <p class="project-description">
-              Desarrollo de un videojuego interactivo inspirado en los clásicos
-              arcade de los años 80. El jugador debe esquivar fantasmas mientras
-              la dificultad aumenta progresivamente. Incluye detección de
-              colisiones, sistema de puntuación, récords guardados y reinicio de
-              partida sin recargar la página.
+            <p class="project-card-description">
+              Videojuego inspirado en los arcade de los 80. El jugador esquiva
+              fantasmas mientras la dificultad aumenta, con colisiones,
+              puntuación, récords guardados y reinicio sin recargar.
             </p>
 
             <div class="project-technologies">
@@ -92,16 +94,15 @@
                 href="https://ainhoagonnnzalez.github.io/cube-runner-final/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="project-button"
+                class="boton"
               >
                 Jugar ↗
               </a>
-
               <a
                 href="https://github.com/ainhoagonnnzalez/cube-runner-final"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="project-button"
+                class="boton"
               >
                 GitHub ↗
               </a>
@@ -109,13 +110,12 @@
           </div>
         </article>
 
-        <!-- PROYECTO 01: BS WRAPS -->
-        <article class="project-row">
-          <div class="project-media">
-            <!-- Sustituir por una captura del proyecto -->
+        <!-- PROYECTO 02: BS WRAPS -->
+        <article class="project-card">
+          <div class="project-card-media">
             <img
               src="images/bswraps.webp"
-              alt="Proyecto web BS Wraps"
+              alt="BS Wraps, CRM para un taller de vinilado"
               width="1280"
               height="720"
               loading="lazy"
@@ -123,18 +123,18 @@
             />
           </div>
 
-          <div class="project-text">
-            <span class="project-number">02</span>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="etiqueta">02</span>
+              <span class="etiqueta">Web app · CRM</span>
+            </div>
 
             <h3>BS Wraps</h3>
 
-            <p>DESARROLLO WEB · CRM</p>
-
-            <p class="project-description">
-              Desarrollo de una plataforma web con un sistema de gestión de
-              clientes, motocicletas y trabajos. Una solución que combina una
-              interfaz visual con herramientas para organizar y optimizar
-              procesos internos.
+            <p class="project-card-description">
+              Plataforma web para gestionar clientes, motos y trabajos de un
+              taller de vinilado. Combina una interfaz visual con herramientas
+              para organizar los procesos internos.
             </p>
 
             <div class="project-technologies">
@@ -144,24 +144,18 @@
               <span>Base de datos</span>
             </div>
 
-            <!-- Añadir enlaces cuando estén disponibles -->
             <div class="project-links">
-              <button
-                type="button"
-                class="project-button"
-                onclick="openVideo()"
-              >
+              <button type="button" class="boton" onclick="openVideo()">
                 ▶ Ver demo
               </button>
-
-              <span>Aplicación privada · Acceso restringido</span>
+              <span class="project-private">Aplicación privada</span>
             </div>
           </div>
         </article>
 
         <!-- PROYECTO 03: ROUTE 66 -->
-        <article class="project-row reverse project-route66">
-          <div class="project-media">
+        <article class="project-card">
+          <div class="project-card-media">
             <img
               src="images/route-66.webp"
               alt="Route 66, juego de carreras desarrollado con JavaScript"
@@ -172,23 +166,18 @@
             />
           </div>
 
-          <div class="project-text">
-            <span class="project-number">03</span>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="etiqueta">03</span>
+              <span class="etiqueta">Juego · JavaScript</span>
+            </div>
 
             <h3>Route 66</h3>
 
-            <p>Desarrollo web · Juego</p>
-
-            <p class="project-description">
-              Desarrollo de un juego de carreras para navegador, realizado
-              durante el bootcamp de Ironhack. El jugador elige uno de cuatro
-              coches y cambia de carril con las flechas para adelantar rivales.
-              Hay tres niveles, cada uno con un tiempo y un objetivo de
-              adelantamientos. La partida incluye tres vidas, detección de
-              colisiones, potenciadores de velocidad y objetos activables:
-              cohete, escudo y nitro. Durante la carrera suena la música y, al
-              terminar, se muestran los adelantamientos, la velocidad máxima y
-              el tiempo restante.
+            <p class="project-card-description">
+              Juego de carreras hecho en el bootcamp de Ironhack: cuatro coches,
+              tres niveles con tiempo, vidas, colisiones y objetos como cohete,
+              escudo y nitro.
             </p>
 
             <div class="project-technologies">
@@ -204,18 +193,17 @@
                 href="https://ainhoagonnnzalez.github.io/route-66/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="project-button"
+                class="boton"
               >
-                Ver juego
+                Ver juego ↗
               </a>
-
               <a
                 href="https://github.com/ainhoagonnnzalez/route-66"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="project-button"
+                class="boton"
               >
-                Ver código
+                GitHub ↗
               </a>
             </div>
           </div>
@@ -224,7 +212,6 @@
     </section>
 
     <!-- VIDEO DEMO BS WRAPS -->
-
     <div id="video-modal" class="video-modal">
       <button
         type="button"
@@ -238,11 +225,11 @@
       <div class="video-container">
         <video id="bswraps-video" controls playsinline preload="metadata">
           <source src="video/bswraps-demo-v3.mp4" type="video/mp4" />
-
           Tu navegador no soporta vídeos.
         </video>
       </div>
     </div>
+
     <!-- LIGHTBOX -->
     <div id="lightbox" class="lightbox" onclick="closeLightbox()">
       <img
@@ -275,23 +262,19 @@
 
         <div class="footer-links">
           <h4>Portfolio</h4>
-
           <a href="projects.html">Proyectos</a>
           <a href="services.html">Tecnologías</a>
         </div>
 
         <div class="footer-links">
           <h4>Contacto</h4>
-
           <a href="contact.html">Escríbeme</a>
-
           <a href="mailto:ainhoagonnnzalez@gmail.com"> Email </a>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>© 2026 Ainhoa González</span>
-
         <span>Diseñado y desarrollado por mí ✨</span>
       </div>
     </footer>
@@ -299,6 +282,6 @@
     <!-- SCRIPTS -->
     <script defer src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
     <script defer src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script defer src="main.js?v=1"></script>
+    <script defer src="main.js?v=2"></script>
   </body>
 </html>

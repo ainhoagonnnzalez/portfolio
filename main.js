@@ -325,8 +325,8 @@ if (hasGSAP && typeof ScrollTrigger !== "undefined" && document.querySelector(".
 ===================== */
 
 // Animamos cards de proyectos cuando aparecen.
-if (hasGSAP && typeof ScrollTrigger !== "undefined" && document.querySelector(".projects-grid")) {
-  gsap.from(".home-projects .section-title, .home-projects .section-intro, .home-projects-link", {
+if (hasGSAP && typeof ScrollTrigger !== "undefined" && document.querySelector(".home-projects .projects-cards")) {
+  gsap.from(".home-projects .section-title, .home-projects .section-intro, .home-projects-footer", {
     opacity: 0,
     y: 40,
     duration: 0.9,
@@ -338,14 +338,15 @@ if (hasGSAP && typeof ScrollTrigger !== "undefined" && document.querySelector(".
     }
   });
 
-  gsap.from(".project", {
+  // Las tarjetas aparecen una detrás de otra (stagger)
+  gsap.from(".home-projects .project-card", {
     opacity: 0,
     y: 90,
     stagger: 0.2,
     duration: 1.1,
     ease: "power4.out",
     scrollTrigger: {
-      trigger: ".projects-grid",
+      trigger: ".home-projects .projects-cards",
       start: "top 90%"
     }
   });
@@ -355,7 +356,7 @@ if (hasGSAP && typeof ScrollTrigger !== "undefined" && document.querySelector(".
    PROJECTS PAGE ANIMATION
 ===================== */
 
-if (hasGSAP && typeof ScrollTrigger !== "undefined" && document.querySelector(".projects-list")) {
+if (hasGSAP && typeof ScrollTrigger !== "undefined" && document.querySelector(".projects .projects-cards")) {
   gsap.from(".projects-header > *", {
     opacity: 0,
     y: 46,
@@ -364,32 +365,17 @@ if (hasGSAP && typeof ScrollTrigger !== "undefined" && document.querySelector(".
     ease: "power4.out"
   });
 
-  gsap.utils.toArray(".project-row").forEach((row, index) => {
-    const direction = index % 2 === 0 ? -1 : 1;
-
-    gsap.from(row.querySelector(".project-media"), {
-      opacity: 0,
-      x: 90 * direction,
-      y: 34,
-      duration: 1.1,
-      ease: "power4.out",
-      scrollTrigger: {
-        trigger: row,
-        start: "top 90%"
-      }
-    });
-
-    gsap.from(row.querySelector(".project-text"), {
-      opacity: 0,
-      x: -70 * direction,
-      y: 28,
-      duration: 1,
-      ease: "power4.out",
-      scrollTrigger: {
-        trigger: row,
-        start: "top 90%"
-      }
-    });
+  // Las tarjetas de proyecto aparecen una detrás de otra
+  gsap.from(".projects .project-card", {
+    opacity: 0,
+    y: 70,
+    stagger: 0.15,
+    duration: 1,
+    ease: "power4.out",
+    scrollTrigger: {
+      trigger: ".projects .projects-cards",
+      start: "top 90%"
+    }
   });
 }
 
@@ -442,7 +428,7 @@ if (hasGSAP && document.querySelector(".contact-layout")) {
     ease: "power4.out"
   });
 
-  gsap.from(".contact-cta", {
+  gsap.from(".contact-form-wrapper", {
     opacity: 0,
     y: 28,
     duration: 0.8,
@@ -469,7 +455,7 @@ if (hasGSAP) {
   if (isLowPerformanceDevice) {
     // No hacemos tilt interactivo en modo rendimiento.
   } else {
-  const tiltTargets = document.querySelectorAll(".project-image, .process-step");
+  const tiltTargets = document.querySelectorAll(".project-card-media");
 
   tiltTargets.forEach((card) => {
     // Preparamos setters rápidos (evita crear cientos de tweens por segundo).
@@ -578,3 +564,67 @@ document.addEventListener("keydown", function(event) {
     closeVideo();
   }
 });
+// ========================================
+// FORMULARIO DE CONTACTO
+// ========================================
+
+// Dirección del servidor que envía el email.
+// "/api/contact" = una ruta de esta misma web (la crearemos en Vercel).
+const CONTACT_API_URL = "/api/contact";
+
+const contactForm = document.getElementById("contact-form");
+
+// Solo hacemos esto en la página de contacto (en las demás no existe el formulario)
+if (contactForm) {
+  const formStatus = document.getElementById("form-status");
+  const formButton = contactForm.querySelector("button[type='submit']");
+  const graciasBox = document.getElementById("contact-gracias");
+  const resetButton = document.getElementById("contact-reset");
+
+  contactForm.addEventListener("submit", async (event) => {
+    // Evita que el navegador recargue la página al enviar
+    event.preventDefault();
+
+    // FormData recoge todos los campos del formulario usando su "name".
+    // Object.fromEntries lo convierte en un objeto: { nombre: "...", email: "...", ... }
+    const datos = Object.fromEntries(new FormData(contactForm));
+
+    // Mientras se envía: botón desactivado y sin errores anteriores
+    formButton.disabled = true;
+    formButton.textContent = "Enviando…";
+    formStatus.textContent = "";
+
+    try {
+      // Petición POST al servidor con los datos en JSON
+      const response = await fetch(CONTACT_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(datos)
+      });
+
+      // fetch NO salta al catch con errores 400 o 500: lo comprobamos nosotras
+      if (!response.ok) {
+        throw new Error("Error del servidor: " + response.status);
+      }
+
+      // Todo bien: escondemos el formulario y enseñamos el mensaje de gracias
+      contactForm.reset();
+      contactForm.hidden = true;
+      graciasBox.hidden = false;
+    } catch (error) {
+      console.log(error);
+      formStatus.textContent =
+        "No se ha podido enviar el mensaje. Inténtalo de nuevo en unos minutos.";
+    } finally {
+      // Se ejecuta siempre, haya ido bien o mal
+      formButton.disabled = false;
+      formButton.textContent = "Enviar";
+    }
+  });
+
+  // "Enviar otro mensaje": volvemos a enseñar el formulario
+  resetButton.addEventListener("click", () => {
+    graciasBox.hidden = true;
+    contactForm.hidden = false;
+  });
+}
