@@ -1,8 +1,0 @@
-{
-  "name": "portfolio",
-  "private": true,
-  "description": "Portfolio de Ainhoa González. La carpeta /api contiene la ruta del formulario de contacto.",
-  "dependencies": {
-    "nodemailer": "^10.6.6"
-  }
-}
