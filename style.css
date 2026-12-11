@@ -757,6 +757,47 @@ section {
   text-align: center;
 }
 
+/* ===== Página de proyectos: estilo galería (como Luz de Agosto) ===== */
+
+/* Botones de filtro */
+.projects-filtros {
+  display: flex;
+  flex-wrap: wrap; /* en móvil, si no caben, bajan a otra línea */
+  gap: 0.75rem;
+  margin-bottom: 3.5rem;
+}
+
+/* El botón del filtro seleccionado, relleno de crema */
+.boton-activo {
+  background-color: var(--crema);
+  border-color: var(--crema);
+  color: var(--negro);
+}
+
+/* Sin esto, el display: flex de .project-card ganaría al atributo hidden
+   y el filtro no escondería nada */
+.project-card[hidden] {
+  display: none;
+}
+
+/* En la galería las tarjetas no llevan borde: la foto lleva marco crema */
+.projects-galeria {
+  gap: 3.5rem 2.5rem;
+}
+
+.projects-galeria .project-card {
+  border: none;
+}
+
+.projects-galeria .project-card-media {
+  aspect-ratio: 4 / 5; /* forma vertical, como las fotos de la galería */
+  border: 4px solid var(--crema);
+}
+
+.projects-galeria .project-card-body {
+  padding: 1.4rem 0 0;
+}
+
 /* Cabecera de projects.html */
 .projects-header {
   margin-bottom: 3.5rem;

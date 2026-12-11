@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://unpkg.com" crossorigin />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.ico" sizes="32x32" />
-    <link rel="stylesheet" href="style.css?v=5" />
+    <link rel="stylesheet" href="style.css?v=6" />
     <link
       href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&family=Space+Mono&display=swap"
       rel="stylesheet"
@@ -52,17 +52,27 @@
         </p>
       </header>
 
-      <!-- Rejilla de tarjetas: misma estructura para todos los proyectos -->
-      <div class="projects-cards">
-        <!-- PROYECTO 01: PAC-MAN RUNNER -->
-        <article class="project-card">
+      <!-- ===== BOTONES DE FILTRO =====
+           data-filtro tiene que coincidir con el data-categoria de los proyectos -->
+      <div class="projects-filtros">
+        <button type="button" class="boton boton-activo" data-filtro="todos">Todos</button>
+        <button type="button" class="boton" data-filtro="fullstack">Full Stack</button>
+        <button type="button" class="boton" data-filtro="frontend">Frontend</button>
+        <button type="button" class="boton" data-filtro="juegos">Juegos</button>
+      </div>
+
+      <!-- ===== PROYECTOS (del más reciente al más antiguo) ===== -->
+      <div class="projects-cards projects-galeria">
+
+        <!-- 01: LUZ DE AGOSTO -->
+        <article class="project-card" data-categoria="fullstack">
           <div class="project-card-media">
-            <!-- Al hacer clic en la imagen se abre en grande (lightbox) -->
+            <!-- PENDIENTE: sustituir images/luz-de-agosto.jpg por una captura real -->
             <img
-              src="images/pac-man.webp"
-              alt="Pac-Man Runner, juego desarrollado con JavaScript"
-              width="1336"
-              height="1148"
+              src="images/luz-de-agosto.jpg"
+              alt="Luz de Agosto, web para un estudio de fotografía"
+              width="1200"
+              height="1500"
               onclick="openLightbox(this.src)"
             />
           </div>
@@ -70,15 +80,205 @@
           <div class="project-card-body">
             <div class="project-card-top">
               <span class="etiqueta">01</span>
+              <span class="etiqueta">Full Stack</span>
+            </div>
+
+            <h3>Luz de Agosto</h3>
+
+            <p class="project-card-description">
+              Web para un estudio de fotografía con galería filtrable y
+              formulario de reservas conectado a una API propia que envía emails.
+            </p>
+
+            <div class="project-technologies">
+              <span>React</span>
+              <span>React Router</span>
+              <span>Express</span>
+              <span>Nodemailer</span>
+            </div>
+
+            <div class="project-links">
+              <a
+                href="https://luz-de-agosto.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton"
+              >
+                Ver web ↗
+              </a>
+              <a
+                href="https://github.com/ainhoagonnnzalez/luz-de-agosto"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02: PATINA -->
+        <article class="project-card" data-categoria="fullstack">
+          <div class="project-card-media">
+            <!-- PENDIENTE: sustituir images/patina.jpg por una captura real -->
+            <img
+              src="images/patina.jpg"
+              alt="Patina, configurador de coches clásicos"
+              width="1200"
+              height="1500"
+              loading="lazy"
+              onclick="openLightbox(this.src)"
+            />
+          </div>
+
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="etiqueta">02</span>
+              <span class="etiqueta">Full Stack · Proyecto final</span>
+            </div>
+
+            <h3>Patina</h3>
+
+            <p class="project-card-description">
+              Configurador de coches clásicos: restaura o modifica pieza a pieza
+              y consulta prestaciones, originalidad y valor.
+            </p>
+
+            <div class="project-technologies">
+              <span>React</span>
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>MongoDB</span>
+            </div>
+
+            <div class="project-links">
+              <!-- PENDIENTE: poner los enlaces reales -->
+              <a href="#" target="_blank" rel="noopener noreferrer" class="boton">Ver web ↗</a>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="boton">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03: THE UNKNOWN -->
+        <article class="project-card" data-categoria="frontend">
+          <div class="project-card-media">
+            <!-- PENDIENTE: sustituir images/the-unknown.jpg por una captura real -->
+            <img
+              src="images/the-unknown.jpg"
+              alt="THE UNKNOWN, web de misterios sin resolver"
+              width="1200"
+              height="1500"
+              loading="lazy"
+              onclick="openLightbox(this.src)"
+            />
+          </div>
+
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="etiqueta">03</span>
+              <span class="etiqueta">Frontend · React</span>
+            </div>
+
+            <h3>The Unknown</h3>
+
+            <p class="project-card-description">
+              Web de misterios sin resolver con mapa interactivo, donde los
+              usuarios comparten sus propias teorías.
+            </p>
+
+            <div class="project-technologies">
+              <span>React</span>
+              <span>Leaflet</span>
+              <span>JSON Server</span>
+            </div>
+
+            <div class="project-links">
+              <!-- PENDIENTE: poner los enlaces reales -->
+              <a href="#" target="_blank" rel="noopener noreferrer" class="boton">Ver web ↗</a>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="boton">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04: ROUTE 66 -->
+        <article class="project-card" data-categoria="juegos">
+          <div class="project-card-media">
+            <img
+              src="images/route-66.webp"
+              alt="Route 66, juego de carreras desarrollado con JavaScript"
+              width="1400"
+              height="941"
+              loading="lazy"
+              onclick="openLightbox(this.src)"
+            />
+          </div>
+
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="etiqueta">04</span>
+              <span class="etiqueta">Juego · JavaScript</span>
+            </div>
+
+            <h3>Route 66</h3>
+
+            <p class="project-card-description">
+              Juego de carreras con cuatro coches, tres niveles con tiempo, vidas,
+              colisiones y objetos como cohete, escudo y nitro.
+            </p>
+
+            <div class="project-technologies">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>ES Modules</span>
+            </div>
+
+            <div class="project-links">
+              <a
+                href="https://ainhoagonnnzalez.github.io/route-66/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton"
+              >
+                Jugar ↗
+              </a>
+              <a
+                href="https://github.com/ainhoagonnnzalez/route-66"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05: PAC-MAN RUNNER -->
+        <article class="project-card" data-categoria="juegos">
+          <div class="project-card-media">
+            <img
+              src="images/pac-man.webp"
+              alt="Pac-Man Runner, juego desarrollado con JavaScript"
+              width="1336"
+              height="1148"
+              loading="lazy"
+              onclick="openLightbox(this.src)"
+            />
+          </div>
+
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="etiqueta">05</span>
               <span class="etiqueta">Juego · JavaScript</span>
             </div>
 
             <h3>Pac-Man Runner</h3>
 
             <p class="project-card-description">
-              Videojuego inspirado en los arcade de los 80. El jugador esquiva
-              fantasmas mientras la dificultad aumenta, con colisiones,
-              puntuación, récords guardados y reinicio sin recargar.
+              Arcade inspirado en los 80: esquiva fantasmas mientras la
+              dificultad aumenta, con puntuación y récords guardados.
             </p>
 
             <div class="project-technologies">
@@ -86,7 +286,6 @@
               <span>CSS3</span>
               <span>JavaScript</span>
               <span>DOM</span>
-              <span>ES6</span>
             </div>
 
             <div class="project-links">
@@ -110,8 +309,8 @@
           </div>
         </article>
 
-        <!-- PROYECTO 02: BS WRAPS -->
-        <article class="project-card">
+        <!-- 06: BS WRAPS -->
+        <article class="project-card" data-categoria="fullstack">
           <div class="project-card-media">
             <img
               src="images/bswraps.webp"
@@ -125,16 +324,15 @@
 
           <div class="project-card-body">
             <div class="project-card-top">
-              <span class="etiqueta">02</span>
-              <span class="etiqueta">Web app · CRM</span>
+              <span class="etiqueta">06</span>
+              <span class="etiqueta">Full Stack · CRM</span>
             </div>
 
             <h3>BS Wraps</h3>
 
             <p class="project-card-description">
-              Plataforma web para gestionar clientes, motos y trabajos de un
-              taller de vinilado. Combina una interfaz visual con herramientas
-              para organizar los procesos internos.
+              Plataforma para gestionar clientes, motos y trabajos de un taller
+              de vinilado.
             </p>
 
             <div class="project-technologies">
@@ -149,62 +347,6 @@
                 ▶ Ver demo
               </button>
               <span class="project-private">Aplicación privada</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROYECTO 03: ROUTE 66 -->
-        <article class="project-card">
-          <div class="project-card-media">
-            <img
-              src="images/route-66.webp"
-              alt="Route 66, juego de carreras desarrollado con JavaScript"
-              width="1400"
-              height="941"
-              loading="lazy"
-              onclick="openLightbox(this.src)"
-            />
-          </div>
-
-          <div class="project-card-body">
-            <div class="project-card-top">
-              <span class="etiqueta">03</span>
-              <span class="etiqueta">Juego · JavaScript</span>
-            </div>
-
-            <h3>Route 66</h3>
-
-            <p class="project-card-description">
-              Juego de carreras hecho en el bootcamp de Ironhack: cuatro coches,
-              tres niveles con tiempo, vidas, colisiones y objetos como cohete,
-              escudo y nitro.
-            </p>
-
-            <div class="project-technologies">
-              <span>HTML5</span>
-              <span>CSS3</span>
-              <span>JavaScript</span>
-              <span>DOM</span>
-              <span>ES Modules</span>
-            </div>
-
-            <div class="project-links">
-              <a
-                href="https://ainhoagonnnzalez.github.io/route-66/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="boton"
-              >
-                Ver juego ↗
-              </a>
-              <a
-                href="https://github.com/ainhoagonnnzalez/route-66"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="boton"
-              >
-                GitHub ↗
-              </a>
             </div>
           </div>
         </article>
@@ -282,6 +424,6 @@
     <!-- SCRIPTS -->
     <script defer src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
     <script defer src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script defer src="main.js?v=2"></script>
+    <script defer src="main.js?v=3"></script>
   </body>
 </html>

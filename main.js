@@ -628,3 +628,34 @@ if (contactForm) {
     contactForm.hidden = false;
   });
 }
+
+// ========================================
+// FILTRO DE PROYECTOS
+// ========================================
+
+// Todos los botones que tienen data-filtro y todas las tarjetas con data-categoria
+const filtroBotones = document.querySelectorAll("[data-filtro]");
+const proyectos = document.querySelectorAll(".project-card[data-categoria]");
+
+filtroBotones.forEach((boton) => {
+  boton.addEventListener("click", () => {
+    // dataset.filtro lee el atributo data-filtro del botón pulsado
+    const filtro = boton.dataset.filtro;
+
+    // Marcamos como activo SOLO el botón pulsado
+    filtroBotones.forEach((otroBoton) => {
+      otroBoton.classList.toggle("boton-activo", otroBoton === boton);
+    });
+
+    // Escondemos (hidden) los proyectos que no son de esa categoría
+    proyectos.forEach((proyecto) => {
+      const coincide = filtro === "todos" || proyecto.dataset.categoria === filtro;
+      proyecto.hidden = !coincide;
+    });
+
+    // La página cambia de altura: avisamos a ScrollTrigger para que recalcule
+    if (typeof ScrollTrigger !== "undefined") {
+      ScrollTrigger.refresh();
+    }
+  });
+});
