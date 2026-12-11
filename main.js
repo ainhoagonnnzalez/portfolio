@@ -341,8 +341,7 @@ if (hasGSAP && typeof ScrollTrigger !== "undefined" && document.querySelector(".
   // Las tarjetas aparecen una detrás de otra (stagger)
   gsap.from(".home-projects .project-card", {
     opacity: 0,
-    y: 90,
-    stagger: 0.2,
+    stagger: 0.15,
     duration: 1.1,
     ease: "power4.out",
     scrollTrigger: {
@@ -365,11 +364,11 @@ if (hasGSAP && typeof ScrollTrigger !== "undefined" && document.querySelector(".
     ease: "power4.out"
   });
 
-  // Las tarjetas de proyecto aparecen una detrás de otra
+  // Las tarjetas aparecen con un fundido, sin moverse,
+  // para que siempre se vean alineadas
   gsap.from(".projects .project-card", {
     opacity: 0,
-    y: 70,
-    stagger: 0.15,
+    stagger: 0.12,
     duration: 1,
     ease: "power4.out",
     scrollTrigger: {
