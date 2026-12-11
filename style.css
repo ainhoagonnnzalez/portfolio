@@ -947,122 +947,11 @@ section {
   margin-bottom: 0.3rem;
 }
 
-/* ===== FORMULARIO ===== */
-
-.formulario {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+/* Botón de correo, un poco más grande que el resto */
+.contact-boton {
+  padding: 0.95rem 2.8rem;
+  font-size: 0.75rem;
 }
-
-/* Dos campos en la misma fila */
-.fila {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.campo {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.campo .etiqueta {
-  margin-bottom: 0;
-}
-
-/* Inputs minimalistas: sin caja, solo una línea abajo */
-.campo input,
-.campo select,
-.campo textarea {
-  width: 100%;
-  padding: 10px 0;
-  background: none;
-  border: none;
-  border-bottom: 1px solid var(--borde-fuerte);
-  border-radius: 0;
-  color: var(--crema);
-  font-size: 0.95rem;
-  line-height: 1.5;
-  outline: none;
-}
-
-.campo input,
-.campo select {
-  height: 46px;
-}
-
-/* Quitamos el estilo del navegador al select y dibujamos nuestra flecha */
-.campo select {
-  appearance: none;
-  -webkit-appearance: none;
-  cursor: pointer;
-  padding-right: 24px;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e9e2d6' stroke-width='1.5'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 4px center;
-  background-size: 12px;
-}
-
-.campo select option {
-  background-color: var(--negro);
-}
-
-.campo input:focus,
-.campo select:focus,
-.campo textarea:focus {
-  border-bottom-color: var(--crema);
-}
-
-.campo textarea {
-  resize: vertical;
-}
-
-.formulario-boton {
-  align-self: flex-start;
-  padding: 0.85rem 2.6rem;
-}
-
-.formulario-boton:disabled {
-  opacity: 0.5;
-  cursor: wait;
-}
-
-/* Mensaje de error (vacío hasta que algo falle) */
-.form-status {
-  min-height: 1.2em;
-  font-size: 0.85rem;
-  color: #e8a598;
-}
-
-/* Mensaje de gracias */
-.contact-gracias {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.2rem;
-  padding: 3rem;
-  border: 1px solid var(--borde);
-}
-
-/* Sin esto, el display: flex ganaría al atributo hidden */
-.formulario[hidden],
-.contact-gracias[hidden] {
-  display: none;
-}
-
-.contact-gracias h2 {
-  font-size: 2.4rem;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.contact-gracias p {
-  line-height: 1.7;
-  color: var(--texto-suave);
-}
-
 
 /* =====================================================
    FOOTER
@@ -1312,14 +1201,7 @@ section {
     grid-template-columns: 1fr;
   }
 
-  /* Los campos de la misma fila, uno debajo del otro */
-  .fila {
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .highlight-card,
-  .contact-gracias {
+  .highlight-card {
     padding: 1.6rem;
   }
 

@@ -427,7 +427,7 @@ if (hasGSAP && document.querySelector(".contact-layout")) {
     ease: "power4.out"
   });
 
-  gsap.from(".contact-form-wrapper", {
+  gsap.from(".contact-side", {
     opacity: 0,
     y: 28,
     duration: 0.8,
@@ -563,71 +563,6 @@ document.addEventListener("keydown", function(event) {
     closeVideo();
   }
 });
-// ========================================
-// FORMULARIO DE CONTACTO
-// ========================================
-
-// Dirección del servidor que envía el email.
-// "/api/contact" = una ruta de esta misma web (la crearemos en Vercel).
-const CONTACT_API_URL = "/api/contact";
-
-const contactForm = document.getElementById("contact-form");
-
-// Solo hacemos esto en la página de contacto (en las demás no existe el formulario)
-if (contactForm) {
-  const formStatus = document.getElementById("form-status");
-  const formButton = contactForm.querySelector("button[type='submit']");
-  const graciasBox = document.getElementById("contact-gracias");
-  const resetButton = document.getElementById("contact-reset");
-
-  contactForm.addEventListener("submit", async (event) => {
-    // Evita que el navegador recargue la página al enviar
-    event.preventDefault();
-
-    // FormData recoge todos los campos del formulario usando su "name".
-    // Object.fromEntries lo convierte en un objeto: { nombre: "...", email: "...", ... }
-    const datos = Object.fromEntries(new FormData(contactForm));
-
-    // Mientras se envía: botón desactivado y sin errores anteriores
-    formButton.disabled = true;
-    formButton.textContent = "Enviando…";
-    formStatus.textContent = "";
-
-    try {
-      // Petición POST al servidor con los datos en JSON
-      const response = await fetch(CONTACT_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(datos)
-      });
-
-      // fetch NO salta al catch con errores 400 o 500: lo comprobamos nosotras
-      if (!response.ok) {
-        throw new Error("Error del servidor: " + response.status);
-      }
-
-      // Todo bien: escondemos el formulario y enseñamos el mensaje de gracias
-      contactForm.reset();
-      contactForm.hidden = true;
-      graciasBox.hidden = false;
-    } catch (error) {
-      console.log(error);
-      formStatus.textContent =
-        "No se ha podido enviar el mensaje. Inténtalo de nuevo en unos minutos.";
-    } finally {
-      // Se ejecuta siempre, haya ido bien o mal
-      formButton.disabled = false;
-      formButton.textContent = "Enviar";
-    }
-  });
-
-  // "Enviar otro mensaje": volvemos a enseñar el formulario
-  resetButton.addEventListener("click", () => {
-    graciasBox.hidden = true;
-    contactForm.hidden = false;
-  });
-}
-
 // ========================================
 // FILTRO DE PROYECTOS
 // ========================================
