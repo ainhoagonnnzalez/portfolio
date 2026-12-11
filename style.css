@@ -87,7 +87,8 @@ body > * {
   --borde: rgba(233, 226, 214, 0.18);       /* líneas finas */
   --borde-fuerte: rgba(233, 226, 214, 0.45);
 
-  --fuente-titulos: Anton, Impact, "Arial Black", sans-serif;
+  --fuente-titulos: "Instrument Serif", Georgia, serif;   /* la de Luz de Agosto */
+  --fuente-portada: Anton, Impact, "Arial Black", sans-serif;
   --fuente-etiquetas: "Space Mono", monospace;
   --fuente-texto: Inter, Arial, Helvetica, sans-serif;
 }
@@ -103,11 +104,14 @@ h3,
 .contact-headline {
   font-family: var(--fuente-titulos);
   font-weight: normal;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
 }
 
+/* La portada (PORTFOLIO) se queda con Anton */
+.title,
 .title span {
-  font-family: var(--fuente-titulos);
+  font-family: var(--fuente-portada);
+  letter-spacing: 0.02em;
 }
 
 p,
