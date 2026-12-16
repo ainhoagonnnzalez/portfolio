@@ -191,15 +191,9 @@ a:hover {
   opacity: 1; /* anulamos el opacity del a:hover general */
 }
 
-/* Foto en blanco y negro con marco crema; al pasar el ratón recupera el color */
+/* Foto a color con marco crema */
 .foto {
-  filter: grayscale(100%);
   border: 6px solid var(--crema);
-  transition: filter 0.5s ease;
-}
-
-.foto:hover {
-  filter: grayscale(0%);
 }
 
 
@@ -495,9 +489,9 @@ section {
 .intro-photo img {
   display: block;
   width: 100%;
-  max-width: 480px;
-  height: auto; /* sin esto, el atributo height="600" del HTML deformaría la foto */
-  aspect-ratio: 3 / 2;
+  max-width: 420px;
+  height: auto; /* sin esto, el atributo height="1400" del HTML deformaría la foto */
+  aspect-ratio: 4 / 5; /* vertical */
   object-fit: cover; /* rellena el hueco recortando, sin deformar */
   margin-left: auto;
 }
@@ -932,9 +926,9 @@ section {
 .contact-photo img {
   display: block;
   width: 100%;
-  max-width: 260px;
+  max-width: 420px;
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 2; /* horizontal */
   object-fit: cover;
   margin-bottom: 2.5rem;
 }
@@ -1161,7 +1155,6 @@ section {
   }
 
   .intro-photo img {
-    max-width: 100%;
     margin-left: 0;
   }
 
