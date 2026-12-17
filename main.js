@@ -99,7 +99,8 @@ if (hasGSAP && typeof ScrollTrigger !== "undefined") {
 // Solo hacemos esto si estamos en una pagina con hero y con GSAP.
 if (hasGSAP && document.querySelector(".hero")) {
   // Esto ayuda a que la foto quede bien centrada.
-  gsap.set(".photo", { xPercent: -50, yPercent: -50 });
+  // x e y a 0: sin esto, en algunos anchos de pantalla la foto se separaba del titulo.
+  gsap.set(".photo", { xPercent: -50, yPercent: -50, x: 0, y: 0 });
 
   // Si el titulo tiene letras separadas, animamos letra por letra.
   if (document.querySelector(".title span")) {
