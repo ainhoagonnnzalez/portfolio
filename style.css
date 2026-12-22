@@ -88,7 +88,6 @@ body > * {
   --borde-fuerte: rgba(233, 226, 214, 0.45);
 
   --fuente-titulos: "Instrument Serif", Georgia, serif;   /* la de Luz de Agosto */
-  --fuente-portada: Anton, Impact, "Arial Black", sans-serif;
   --fuente-etiquetas: "Space Mono", monospace;
   --fuente-texto: Inter, Arial, Helvetica, sans-serif;
 }
@@ -107,13 +106,6 @@ h3,
   letter-spacing: 0;
 }
 
-/* La portada (PORTFOLIO) se queda con Anton */
-.title,
-.title span {
-  font-family: var(--fuente-portada);
-  letter-spacing: 0.02em;
-}
-
 p,
 li,
 span,
@@ -126,11 +118,16 @@ textarea {
   font-family: var(--fuente-texto);
 }
 
-/* La cabecera y la portada se quedan con su tipografía de siempre */
-.site-header,
-.site-header *,
-.hero-sub,
-.hero-sub *,
+/* Cada letra de PORTFOLIO va en su span: que use la fuente del título */
+.title span {
+  font-family: inherit;
+}
+
+.hero-sub span {
+  font-family: var(--fuente-etiquetas);
+}
+
+/* Las estrellas usan Arial para que tengan siempre la misma forma */
 .hero-star {
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -233,6 +230,7 @@ a:hover {
 .brand {
   all: unset;
   cursor: pointer;
+  font-family: var(--fuente-texto);
   font-size: 0.85rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -256,6 +254,7 @@ a:hover {
 .nav-link {
   all: unset;
   cursor: pointer;
+  font-family: var(--fuente-texto);
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -320,6 +319,124 @@ section {
 
 
 /* =====================================================
+   BANDA EN MOVIMIENTO
+===================================================== */
+.banda {
+  overflow: hidden; /* esconde lo que se sale por los lados */
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+}
+
+.banda__pista {
+  display: flex;
+  width: max-content;
+  animation: desplazar 30s linear infinite;
+}
+
+.banda__grupo {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.banda__grupo > span {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.banda__estrella {
+  display: inline-block;
+  margin: 0 0.4em;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.5em;
+  vertical-align: 0.2em;
+}
+
+/* Fondo crema y letra negra, como las letras de fondo */
+.banda--crema {
+  background: var(--crema);
+  color: var(--negro);
+}
+
+/* Para las páginas interiores */
+.banda--pequena .banda__grupo > span {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+.banda--inversa .banda__pista {
+  animation-direction: reverse;
+}
+
+.banda:hover .banda__pista {
+  animation-play-state: paused;
+}
+
+/* La pista lleva el texto dos veces: al mover la mitad, el salto no se nota */
+@keyframes desplazar {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =====================================================
+   TRAZOS A MANO: <span class="subrayado"> y <span class="circulo">
+   El SVG hace de plantilla (mask) y el color es el del texto (currentColor)
+===================================================== */
+.subrayado,
+.circulo {
+  font-family: inherit;
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.circulo {
+  margin: 0 0.34em; /* aire para que el círculo no pise lo de al lado */
+}
+
+.subrayado::after,
+.circulo::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  pointer-events: none;
+  animation: dibujar 0.9s 0.5s ease-out both paused; /* espera hasta que se ve */
+  -webkit-mask: var(--trazo) center / 100% 100% no-repeat;
+  mask: var(--trazo) center / 100% 100% no-repeat;
+}
+
+.subrayado::after {
+  --trazo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 50 5, 120 4, 197 8 M24 17 C 80 12, 140 11, 182 13' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  left: -2%;
+  right: -2%;
+  bottom: -0.16em;
+  height: 0.26em;
+}
+
+.circulo::after {
+  --trazo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M36 9 C 95 0, 192 6, 196 29 C 199 50, 120 58, 62 55 C 14 52, 2 38, 7 25 C 13 12, 45 5, 80 4' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  inset: -0.2em -0.36em -0.16em;
+}
+
+@keyframes dibujar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* main.js añade "visible" cuando la palabra entra en pantalla */
+.subrayado.visible::after,
+.circulo.visible::after {
+  animation-play-state: running;
+}
+
+/* =====================================================
    HERO
 ===================================================== */
 .hero {
@@ -373,7 +490,7 @@ section {
 }
 
 .hero-star-b {
-  top: 31%;
+  top: 19%;
   right: 12%;
   font-size: clamp(0.9rem, 1.8vw, 1.5rem);
   animation-delay: 0.8s;
@@ -396,7 +513,7 @@ section {
 
 .title {
 
-  font-size: clamp(4rem, 15vw, 13rem);
+  font-size: clamp(5rem, 20vw, 19rem);
 
   line-height: 0.9;
 
@@ -606,11 +723,21 @@ section {
   line-height: 0.95;
   text-transform: uppercase;
   white-space: nowrap; /* el texto sigue recto, sin bajar de línea */
+  display: flex;
+  width: max-content; /* tan ancha como todo el texto */
+  animation: desplazar 60s linear infinite; /* desplazar está en BANDA EN MOVIMIENTO */
 }
 
-/* La fila del medio empieza más a la izquierda */
+/* Hueco entre frases: va dentro de cada una para que todas midan lo mismo */
+.letras-fila span {
+  font-family: inherit;
+  padding-right: 0.22em;
+}
+
+/* La fila del medio empieza más a la izquierda y se mueve al revés */
 .letras-fila-desplazada {
   margin-left: -12vw;
+  animation-direction: reverse;
 }
 
 .letras-foto {
@@ -633,43 +760,59 @@ section {
   margin: 0 auto;
 }
 
-/* 3 columnas iguales */
+/* Lista: un proyecto por fila, separados por una línea fina.
+   Cada proyecto nuevo solo añade una fila bajita. */
 .projects-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
+  border-bottom: 1px solid var(--borde);
 }
 
+/* grid-template-areas "dibuja" la fila: cada nombre es el hueco de una pieza.
+   La foto y los botones repiten nombre para ocupar las cuatro líneas. */
 .project-card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--borde);
-  transition: border-color 0.3s ease, transform 0.3s ease;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 150px;
+  grid-template-areas:
+    "foto datos  botones"
+    "foto titulo botones"
+    "foto texto  botones"
+    "foto tec    botones";
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: 2.2rem;
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--borde);
+  transition: border-color 0.3s ease;
 }
 
 .project-card:hover {
   border-color: var(--crema);
-  transform: translateY(-4px);
+}
+
+/* display: contents hace como si esta caja no existiera,
+   así lo que lleva dentro se coloca directamente en la rejilla de la fila */
+.project-card-body {
+  display: contents;
 }
 
 .project-card-media {
-  aspect-ratio: 4 / 3; /* todas las imágenes con la misma forma */
+  grid-area: foto;
+  align-self: start;
+  aspect-ratio: 16 / 10; /* todas las fotos con la misma forma */
   overflow: hidden;
   background: #111;
-  border-bottom: 1px solid var(--borde);
+  border: 3px solid var(--crema);
 }
 
-/* Imágenes de los proyectos en color; al pasar el ratón hacen un zoom suave */
 .project-card-media img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top;
   transition: transform 0.5s ease;
 }
 
 .project-card:hover .project-card-media img {
-  transform: scale(1.03);
+  transform: scale(1.05);
 }
 
 /* En la página de proyectos, la imagen se abre en grande al hacer clic */
@@ -677,66 +820,69 @@ section {
   cursor: zoom-in;
 }
 
-.project-card-body {
-  flex: 1; /* ocupa el resto de la tarjeta */
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  padding: 1.6rem;
-}
-
 .project-card-top {
+  grid-area: datos;
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 1.2rem;
+  margin-bottom: 0.5rem;
 }
 
 .project-card-top .etiqueta {
   margin-bottom: 0;
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
 }
 
 .project-card h3 {
+  grid-area: titulo;
+  margin-bottom: 0.5rem;
   font-size: 1.8rem;
   line-height: 1;
   text-transform: uppercase;
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover h3 {
+  transform: translateX(6px);
 }
 
 .project-card-description {
+  grid-area: texto;
+  max-width: 620px;
+  margin-bottom: 0.6rem;
   font-size: 0.9rem;
-  line-height: 1.65;
+  line-height: 1.55;
   color: var(--texto-suave);
 }
 
+/* Las tecnologías van seguidas, separadas por un punto, para que ocupen poco */
 .project-technologies {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  grid-area: tec;
+  max-width: 620px;
+  font-family: var(--fuente-etiquetas);
+  font-size: 0.68rem;
+  line-height: 1.7;
 }
 
 .project-technologies span {
-  padding: 0.35rem 0.7rem;
-  border: 1px solid var(--borde);
-  border-radius: 999px;
   font-family: var(--fuente-etiquetas);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--texto-suave);
+  color: var(--gris);
 }
 
-/* margin-top: auto empuja los botones al fondo de la tarjeta,
-   así quedan alineados aunque los textos tengan distinta longitud */
+.project-technologies span:not(:last-child)::after {
+  content: " ·";
+}
+
 .project-links {
+  grid-area: botones;
+  align-self: center;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: auto;
-  padding-top: 0.6rem;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .project-links .boton {
-  padding: 0.55rem 1.2rem;
+  padding: 0.5rem 1rem;
   font-size: 0.62rem;
 }
 
@@ -744,6 +890,7 @@ section {
   font-family: var(--fuente-etiquetas);
   font-size: 0.6rem;
   letter-spacing: 0.1em;
+  text-align: center;
   text-transform: uppercase;
   color: var(--gris);
 }
@@ -753,7 +900,7 @@ section {
   text-align: center;
 }
 
-/* ===== Página de proyectos: estilo galería (como Luz de Agosto) ===== */
+/* ===== Página de proyectos ===== */
 
 /* Botones de filtro */
 .projects-filtros {
@@ -774,25 +921,6 @@ section {
    y el filtro no escondería nada */
 .project-card[hidden] {
   display: none;
-}
-
-/* En la galería las tarjetas no llevan borde: la foto lleva marco crema */
-.projects-galeria {
-  gap: 3.5rem 2.5rem;
-  align-items: start; /* todas las tarjetas de una fila empiezan a la misma altura */
-}
-
-.projects-galeria .project-card {
-  border: none;
-}
-
-.projects-galeria .project-card-media {
-  aspect-ratio: 4 / 3; /* más bajita: la imagen no ocupa tanto */
-  border: 4px solid var(--crema);
-}
-
-.projects-galeria .project-card-body {
-  padding: 1.4rem 0 0;
 }
 
 /* Cabecera de projects.html */
@@ -1071,7 +1199,9 @@ section {
 
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
@@ -1188,9 +1318,32 @@ section {
     gap: 2rem;
   }
 
-  .services-blocks,
-  .projects-cards {
+  .services-blocks {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Proyectos: foto pequeña junto al título y el resto debajo */
+  .project-card {
+    grid-template-columns: 120px minmax(0, 1fr);
+    grid-template-areas:
+      "foto    datos"
+      "foto    titulo"
+      "texto   texto"
+      "tec     tec"
+      "botones botones";
+    grid-template-rows: auto 1fr auto auto auto;
+    column-gap: 1.1rem;
+  }
+
+  .project-card-media {
+    border-width: 2px;
+    margin-bottom: 0.9rem;
+  }
+
+  .project-links {
+    flex-flow: row wrap;
+    align-items: center;
+    margin-top: 0.9rem;
   }
 
   .home-cta {
@@ -1297,13 +1450,12 @@ section {
     letter-spacing: 0.14em;
   }
 
-  .projects-galeria {
-    gap: 3rem;
+  .services-blocks {
+    grid-template-columns: 1fr;
   }
 
-  .services-blocks,
-  .projects-cards {
-    grid-template-columns: 1fr;
+  .project-card h3 {
+    font-size: 1.5rem;
   }
 
   .highlights-grid {

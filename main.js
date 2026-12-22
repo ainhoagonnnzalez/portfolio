@@ -51,6 +51,60 @@ window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
 updateHeaderOnScroll();
 
 /* =====================
+   BANDA EN MOVIMIENTO
+===================== */
+
+// En el HTML solo escribimos <div class="banda" data-frases="Uno|Dos"></div>.
+// Aquí creamos los textos con su estrella, dos veces seguidas: cuando la primera
+// copia sale por la izquierda, la segunda ocupa su sitio y no se nota el salto.
+document.querySelectorAll(".banda[data-frases]").forEach((banda) => {
+  const frases = banda.dataset.frases.split("|");
+
+  const pista = document.createElement("div");
+  pista.className = "banda__pista";
+  pista.setAttribute("aria-hidden", "true"); // el lector de pantalla no lee las copias
+
+  const grupo = document.createElement("div");
+  grupo.className = "banda__grupo";
+
+  // Repetimos las frases para cubrir también pantallas muy anchas.
+  for (let i = 0; i < 4; i++) {
+    frases.forEach((frase) => {
+      const texto = document.createElement("span");
+      texto.textContent = frase;
+
+      const estrella = document.createElement("span");
+      estrella.className = "banda__estrella";
+      estrella.textContent = "✶";
+
+      texto.append(estrella);
+      grupo.append(texto);
+    });
+  }
+
+  pista.append(grupo, grupo.cloneNode(true));
+  banda.append(pista);
+});
+
+/* =====================
+   TRAZOS A MANO
+===================== */
+
+// Cuando una palabra con trazo entra en pantalla, le ponemos "visible"
+// y el CSS dibuja el subrayado o el círculo.
+const observadorTrazos = new IntersectionObserver((entradas) => {
+  entradas.forEach((entrada) => {
+    if (!entrada.isIntersecting) return;
+    entrada.target.classList.add("visible");
+    observadorTrazos.unobserve(entrada.target); // solo una vez
+  });
+});
+
+document.querySelectorAll(".subrayado, .circulo").forEach((palabra) => {
+  observadorTrazos.observe(palabra);
+});
+
+/* =====================
    LIGHTBOX (IMAGEN GRANDE)
 ===================== */
 

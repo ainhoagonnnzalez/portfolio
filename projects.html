@@ -10,9 +10,9 @@
     <link rel="preconnect" href="https://unpkg.com" crossorigin />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.ico" sizes="32x32" />
-    <link rel="stylesheet" href="style.css?v=13" />
+    <link rel="stylesheet" href="style.css?v=15" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif&family=Inter:wght@400;500&family=Space+Mono&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=Space+Mono&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -43,7 +43,7 @@
     <section class="projects">
       <header class="projects-header">
         <p class="etiqueta">Portfolio</p>
-        <h1 class="section-title">Proyectos</h1>
+        <h1 class="section-title"><span class="circulo">Proyectos</span></h1>
 
         <p class="projects-intro">
           Una selección de proyectos de desarrollo web en los que combino
@@ -62,9 +62,127 @@
       </div>
 
       <!-- ===== PROYECTOS (del más reciente al más antiguo) ===== -->
-      <div class="projects-cards projects-galeria">
+      <div class="projects-cards">
 
-        <!-- 01: THE MIDNIGHT LOUNGE -->
+        <!-- 01: MALVA -->
+        <article class="project-card" data-categoria="fullstack">
+          <div class="project-card-media">
+            <img
+              src="images/malva.webp"
+              alt="Malva, web para un estudio de pilates"
+              width="1400"
+              height="875"
+              onclick="openLightbox(this.src)"
+            />
+          </div>
+
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="etiqueta">01</span>
+              <span class="etiqueta">Full Stack</span>
+            </div>
+
+            <h3>Malva</h3>
+
+            <p class="project-card-description">
+              Web para un estudio de pilates inventado: clases, precios y equipo, con un horario conectado a una API propia que muestra las plazas libres y permite reservar.
+            </p>
+
+            <div class="project-technologies">
+              <span>React</span>
+              <span>Vite</span>
+              <span>React Router</span>
+              <span>Axios</span>
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>MongoDB Atlas</span>
+              <span>Mongoose</span>
+              <span>Cloudflare Workers</span>
+            </div>
+
+            <div class="project-links">
+              <a
+                href="https://malva.ainhoashira.workers.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton"
+              >
+                Ver web ↗
+              </a>
+              <a
+                href="https://github.com/ainhoagonnnzalez/malva"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton"
+              >
+                Frontend ↗
+              </a>
+              <a
+                href="https://github.com/ainhoagonnnzalez/server-malva"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton"
+              >
+                Backend ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02: LE BOUQUET -->
+        <article class="project-card" data-categoria="frontend">
+          <div class="project-card-media">
+            <img
+              src="images/le-bouquet.webp"
+              alt="Le Bouquet, web para una floristería"
+              width="1400"
+              height="875"
+              onclick="openLightbox(this.src)"
+            />
+          </div>
+
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="etiqueta">02</span>
+              <span class="etiqueta">Frontend · React</span>
+            </div>
+
+            <h3>Le Bouquet</h3>
+
+            <p class="project-card-description">
+              Web para una floristería inventada, con ramos según la ocasión y un diseñador que monta tu ramo flor a flor, con lazo incluido, y lo lleva al formulario de encargo.
+            </p>
+
+            <div class="project-technologies">
+              <span>React</span>
+              <span>Vite</span>
+              <span>React Router</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+
+            <div class="project-links">
+              <a
+                href="https://le-bouquet.ainhoashira.workers.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton"
+              >
+                Ver web ↗
+              </a>
+              <a
+                href="https://github.com/ainhoagonnnzalez/le-bouquet"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03: THE MIDNIGHT LOUNGE -->
         <article class="project-card" data-categoria="fullstack">
           <div class="project-card-media">
             <img
@@ -78,7 +196,7 @@
 
           <div class="project-card-body">
             <div class="project-card-top">
-              <span class="etiqueta">01</span>
+              <span class="etiqueta">03</span>
               <span class="etiqueta">Full Stack</span>
             </div>
 
@@ -134,7 +252,7 @@
           </div>
         </article>
 
-        <!-- 02: LUZ DE AGOSTO -->
+        <!-- 04: LUZ DE AGOSTO -->
         <article class="project-card" data-categoria="fullstack">
           <div class="project-card-media">
             <img
@@ -149,7 +267,7 @@
 
           <div class="project-card-body">
             <div class="project-card-top">
-              <span class="etiqueta">02</span>
+              <span class="etiqueta">04</span>
               <span class="etiqueta">Full Stack</span>
             </div>
 
@@ -200,7 +318,7 @@
           </div>
         </article>
 
-        <!-- 03: PATINA -->
+        <!-- 05: PATINA -->
         <article class="project-card" data-categoria="fullstack">
           <div class="project-card-media">
             <img
@@ -215,7 +333,7 @@
 
           <div class="project-card-body">
             <div class="project-card-top">
-              <span class="etiqueta">03</span>
+              <span class="etiqueta">05</span>
               <span class="etiqueta">Full Stack</span>
             </div>
 
@@ -275,7 +393,7 @@
           </div>
         </article>
 
-        <!-- 04: THE UNKNOWN -->
+        <!-- 06: THE UNKNOWN -->
         <article class="project-card" data-categoria="frontend">
           <div class="project-card-media">
             <img
@@ -290,7 +408,7 @@
 
           <div class="project-card-body">
             <div class="project-card-top">
-              <span class="etiqueta">04</span>
+              <span class="etiqueta">06</span>
               <span class="etiqueta">Frontend · React</span>
             </div>
 
@@ -340,7 +458,7 @@
           </div>
         </article>
 
-        <!-- 05: ROUTE 66 -->
+        <!-- 07: ROUTE 66 -->
         <article class="project-card" data-categoria="juegos">
           <div class="project-card-media">
             <img
@@ -355,7 +473,7 @@
 
           <div class="project-card-body">
             <div class="project-card-top">
-              <span class="etiqueta">05</span>
+              <span class="etiqueta">07</span>
               <span class="etiqueta">Juego · JavaScript</span>
             </div>
 
@@ -398,7 +516,7 @@
           </div>
         </article>
 
-        <!-- 06: PAC-MAN RUNNER -->
+        <!-- 08: PAC-MAN RUNNER -->
         <article class="project-card" data-categoria="juegos">
           <div class="project-card-media">
             <img
@@ -413,7 +531,7 @@
 
           <div class="project-card-body">
             <div class="project-card-top">
-              <span class="etiqueta">06</span>
+              <span class="etiqueta">08</span>
               <span class="etiqueta">Juego · JavaScript</span>
             </div>
 
@@ -455,7 +573,7 @@
           </div>
         </article>
 
-        <!-- 07: BS WRAPS -->
+        <!-- 09: BS WRAPS -->
         <article class="project-card" data-categoria="fullstack">
           <div class="project-card-media">
             <img
@@ -470,7 +588,7 @@
 
           <div class="project-card-body">
             <div class="project-card-top">
-              <span class="etiqueta">07</span>
+              <span class="etiqueta">09</span>
               <span class="etiqueta">Full Stack · CRM</span>
             </div>
 
@@ -536,6 +654,9 @@
       />
     </div>
 
+    <!-- BANDA EN MOVIMIENTO: las frases se separan con | y main.js pone las estrellas -->
+    <div class="banda banda--pequena" data-frases="Full Stack|Frontend|Juegos"></div>
+
     <!-- FOOTER -->
     <footer class="site-footer">
       <div class="footer-container">
@@ -579,6 +700,6 @@
     <!-- SCRIPTS -->
     <script defer src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
     <script defer src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script defer src="main.js?v=6"></script>
+    <script defer src="main.js?v=7"></script>
   </body>
 </html>

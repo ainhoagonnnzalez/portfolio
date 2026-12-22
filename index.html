@@ -10,10 +10,10 @@
     <link rel="preconnect" href="https://unpkg.com" crossorigin />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.ico" sizes="32x32" />
-    <link rel="stylesheet" href="style.css?v=13" />
-    <!-- Anton: títulos · Inter: texto · Space Mono: etiquetas pequeñas -->
+    <link rel="stylesheet" href="style.css?v=15" />
+    <!-- Instrument Serif: títulos · Inter: texto · Space Mono: etiquetas pequeñas -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif&family=Inter:wght@400;500&family=Space+Mono&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=Space+Mono&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -63,13 +63,16 @@
       />
     </section>
 
+    <!-- BANDA EN MOVIMIENTO: las frases se separan con | y main.js pone las estrellas -->
+    <div class="banda" data-frases="Frontend|Backend|Diseño|Bases de datos"></div>
+
     <!-- SOBRE MÍ -->
     <section class="intro" id="sobre-mi">
       <div class="intro-grid">
         <div class="intro-text">
           <p class="etiqueta">Sobre mí</p>
 
-          <h2>SOY FULL STACK WEB DEVELOPER.</h2>
+          <h2>SOY FULL STACK <span class="subrayado">WEB DEVELOPER.</span></h2>
 
           <p>
             Soy Ainhoa González, desarrolladora Full Stack formada en el bootcamp de Full Stack Web Development de Ironhack.
@@ -106,7 +109,7 @@
     <!-- VALOR AÑADIDO -->
     <section class="home-highlights">
       <p class="etiqueta">Lo que aporto</p>
-      <h2 class="section-title">Valor añadido</h2>
+      <h2 class="section-title">Valor <span class="subrayado">añadido</span></h2>
 
       <p class="section-intro">
         No solo diseño pantallas bonitas: estructuro proyectos para que
@@ -229,17 +232,23 @@
     <section class="letras" aria-hidden="true">
       <div class="letras-fondo">
         <p class="letras-fila">
-          Full Stack Developer ✶ Full Stack Developer ✶ Full Stack Developer ✶
-          Full Stack Developer ✶
+          <span>Full Stack Developer ✶</span>
+          <span>Full Stack Developer ✶</span>
+          <span>Full Stack Developer ✶</span>
+          <span>Full Stack Developer ✶</span>
         </p>
-        <!-- La fila del medio empieza más a la izquierda: efecto escalonado -->
+        <!-- La fila del medio se mueve al revés que las otras dos -->
         <p class="letras-fila letras-fila-desplazada">
-          Full Stack Developer ✶ Full Stack Developer ✶ Full Stack Developer ✶
-          Full Stack Developer ✶
+          <span>Full Stack Developer ✶</span>
+          <span>Full Stack Developer ✶</span>
+          <span>Full Stack Developer ✶</span>
+          <span>Full Stack Developer ✶</span>
         </p>
         <p class="letras-fila">
-          Full Stack Developer ✶ Full Stack Developer ✶ Full Stack Developer ✶
-          Full Stack Developer ✶
+          <span>Full Stack Developer ✶</span>
+          <span>Full Stack Developer ✶</span>
+          <span>Full Stack Developer ✶</span>
+          <span>Full Stack Developer ✶</span>
         </p>
       </div>
 
@@ -257,7 +266,7 @@
     <!-- PROYECTOS DESTACADOS -->
     <section class="home-projects">
       <p class="etiqueta">Trabajo seleccionado</p>
-      <h2 class="section-title">Proyectos destacados</h2>
+      <h2 class="section-title">Proyectos <span class="circulo">destacados</span></h2>
 
       <p class="section-intro">
         Una selección de proyectos donde combino desarrollo web, diseño de
@@ -423,7 +432,7 @@
     <!-- CÓMO TRABAJO -->
     <section class="home-process">
       <p class="etiqueta">Proceso</p>
-      <h2 class="section-title">Cómo trabajo</h2>
+      <h2 class="section-title">Cómo <span class="subrayado">trabajo</span></h2>
 
       <p class="section-intro">
         Un proceso claro para que el resultado final sea sólido, coherente y
@@ -457,10 +466,13 @@
       </div>
     </section>
 
+    <!-- BANDA EN MOVIMIENTO: las frases se separan con | y main.js pone las estrellas -->
+    <div class="banda banda--crema banda--inversa" data-frases="Concepto|Diseño|Desarrollo"></div>
+
     <!-- CONTACTO FINAL -->
     <section class="home-cta">
       <p class="etiqueta">Contacto</p>
-      <h2>¿Empezamos un proyecto juntos?</h2>
+      <h2>¿Empezamos un proyecto <span class="circulo">juntos?</span></h2>
 
       <p class="home-cta-note">
         Si tienes una idea, podemos convertirla en una solución digital
@@ -531,6 +543,6 @@
     <!-- ANIMACIONES -->
     <script defer src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
     <script defer src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script defer src="main.js?v=6"></script>
+    <script defer src="main.js?v=7"></script>
   </body>
 </html>
